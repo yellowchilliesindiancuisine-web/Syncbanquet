@@ -1,0 +1,1933 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Best Western Ashoka, Lakdi Ka Pul — Banquet Ledger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body style="margin:0;">
+<!-- ================================================================
+     BANQUET EVENT LEDGER — Blogger-ready embed
+     Paste this ENTIRE block into Blogger's HTML view (not Compose view):
+       • As a Page: Pages → New Page → switch editor to "HTML view" (the <> icon) → paste → Publish
+       • As a gadget: Layout → Add a Gadget → HTML/JavaScript → paste
+     Data is saved to a shared Firebase Firestore database, so every device
+     that opens this page sees the same live bookings in real time.
+     ================================================================ -->
+<script type="module">
+  // Firebase v12 modular SDK — Firestore gives every device the same live data.
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js";
+  import {
+    getFirestore, doc, setDoc, getDoc, collection, addDoc, updateDoc, deleteDoc,
+    onSnapshot, query, orderBy, writeBatch
+  } from "https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js";
+
+const firebaseConfig = {
+apiKey: “AIzaSyAhXXiTMkwJNyomH93WnVgO1ICD0FLbWu4”,
+authDomain: “bqt-ashoka.firebaseapp.com”,
+projectId: “bqt-ashoka”,
+storageBucket: “bqt-ashoka.firebasestorage.app”,
+messagingSenderId: “858864613465”,
+appId: “1:858864613465:web:813aea2a4eb70323469948”
+};
+
+const fbApp = initializeApp(firebaseConfig);
+const db = getFirestore(fbApp);
+
+// Expose what the rest of the page (classic, non-module script below) needs,
+// via a global namespace — modules don’t share scope with regular <script> tags.
+window.__bqtFirebase = {
+db, doc, setDoc, getDoc, collection, addDoc, updateDoc, deleteDoc,
+onSnapshot, query, orderBy, writeBatch
+};
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<div class="banquet-ledger-app">
+<style>
+  .banquet-ledger-app{
+    --ink:#241B2F;
+    --paper:#F5EFE4;
+    --paper-raised:#FFFDF8;
+    --plum:#4A2545;
+    --plum-soft:#6b3d68;
+    --brass:#B98B3E;
+    --brass-soft:#e6c98a;
+    --teal:#1F6F5C;
+    --teal-bg:#e3efe9;
+    --coral:#B5473B;
+    --coral-bg:#f5e6e2;
+    --amber:#9c7a1f;
+    --amber-bg:#f2ead2;
+    --line:#DCD3C0;
+    --line-strong:#c3b79a;
+    --shadow: 0 2px 10px rgba(36,27,47,0.08);
+    --radius: 10px;
+  }
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+  .banquet-ledger-app, .banquet-ledger-app *{box-sizing:border-box;}
+  .banquet-ledger-app{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    border-radius:14px;
+    overflow:hidden;
+    border:1px solid var(--line);
+  }
+  .banquet-ledger-app ::selection{background:var(--brass-soft);}
+  .banquet-ledger-app h1,.banquet-ledger-app h2,.banquet-ledger-app h3{font-family:'Fraunces',serif;font-weight:600;margin:0;}
+  .banquet-ledger-app .mono{font-family:'IBM Plex Mono',monospace;}
+  .banquet-ledger-app button{font-family:'Inter',sans-serif;cursor:pointer;}
+  .banquet-ledger-app input,.banquet-ledger-app select,.banquet-ledger-app textarea{font-family:'Inter',sans-serif;}
+
+/* ––––– Shell layout ––––– */
+.shell{display:flex;min-height:640px;}
+.sidebar{
+width:230px;flex-shrink:0;
+background:linear-gradient(180deg, #2E1030 0%, #241224 100%);
+color:#f2e9ef;
+padding:28px 18px;
+display:flex;flex-direction:column;
+gap:26px;
+}
+.brand{padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,0.15);}
+.brand .eyebrow{
+font-family:‘IBM Plex Mono’,monospace;font-size:11px;letter-spacing:0.14em;
+text-transform:uppercase;color:var(–brass-soft);margin-bottom:6px;
+}
+.brand h1{font-size:22px;line-height:1.2;color:#fff;}
+.brand .tag{font-size:12px;color:#cbb8c9;margin-top:6px;}
+nav{display:flex;flex-direction:column;gap:4px;}
+.nav-btn{
+display:flex;align-items:center;gap:10px;
+background:none;border:none;color:#f4e9f2;
+text-align:left;padding:11px 12px;border-radius:8px;
+font-size:14px;font-weight:600;transition:background .15s, color .15s;
+}
+.nav-btn:hover{background:rgba(255,255,255,0.14);color:#fff;}
+.nav-btn.active{background:#FFB13C;color:#241224;font-weight:700;box-shadow:0 2px 8px rgba(255,177,60,0.45);}
+.nav-num{font-family:‘IBM Plex Mono’,monospace;font-size:11px;opacity:.85;}
+.sidebar-foot{margin-top:auto;font-size:11px;color:#b39fb0;line-height:1.5;}
+
+.main{flex:1;padding:34px 40px;max-width:1180px;}
+.view{display:none;}
+.view.active{display:block;animation:fadein .25s ease;}
+@keyframes fadein{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
+
+.view-head{margin-bottom:26px;}
+.view-head .eyebrow{
+font-family:‘IBM Plex Mono’,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(–brass);margin-bottom:6px;
+}
+.view-head h2{font-size:28px;}
+.view-head p{color:#6b5d6a;font-size:14px;margin-top:6px;max-width:560px;}
+
+/* ––––– Cards / forms ––––– */
+.card{
+background:var(–paper-raised);
+border:1px solid var(–line);
+border-radius:var(–radius);
+box-shadow:var(–shadow);
+padding:26px;
+}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;}
+.form-grid.full{grid-template-columns:1fr;}
+.field{display:flex;flex-direction:column;gap:6px;}
+.field.span2{grid-column:1 / -1;}
+.field label{font-size:12px;font-weight:600;color:var(–plum);text-transform:uppercase;letter-spacing:.04em;}
+.field .hint{font-size:11px;color:#8a7c86;font-weight:400;text-transform:none;letter-spacing:0;}
+
+/* Session toggle switches */
+.banquet-ledger-app .session-toggle-row{display:flex;flex-wrap:wrap;gap:16px 26px;margin-top:2px;}
+.banquet-ledger-app .session-switch{display:flex;align-items:center;gap:9px;cursor:pointer;user-select:none;}
+.banquet-ledger-app .session-switch input{position:absolute;opacity:0;width:0;height:0;}
+.banquet-ledger-app .switch-track{position:relative;width:38px;height:22px;background:var(–line-strong);border-radius:11px;transition:background .15s;flex-shrink:0;}
+.banquet-ledger-app .switch-track::after{content:’’;position:absolute;top:2px;left:2px;width:18px;height:18px;background:#fff;border-radius:50%;transition:transform .15s;box-shadow:0 1px 2px rgba(0,0,0,.25);}
+.banquet-ledger-app .session-switch input:checked + .switch-track{background:var(–teal);}
+.banquet-ledger-app .session-switch input:checked + .switch-track::after{transform:translateX(16px);}
+.banquet-ledger-app .switch-label{font-size:13px;font-weight:600;color:var(–ink);text-transform:none;letter-spacing:0;}
+.banquet-ledger-app .session-pill{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:2px 8px;border-radius:20px;margin:0 4px 4px 0;}
+.banquet-ledger-app .session-pill.on{background:var(–teal-bg);color:var(–teal);}
+.banquet-ledger-app .session-pill.off{background:#efe9db;color:#a89e8a;}
+
+/* Daily report */
+.banquet-ledger-app .report-banner{background:var(–coral-bg);color:var(–coral);border:1px solid var(–coral);border-radius:8px;padding:12px 16px;font-weight:600;font-size:14px;margin-bottom:18px;}
+.banquet-ledger-app .report-banner.ok{background:var(–teal-bg);color:var(–teal);border-color:var(–teal);}
+.banquet-ledger-app .report-hall-card.has-empty{border-color:var(–coral-bg);}
+.banquet-ledger-app .report-alert-pill{font-size:11px;font-weight:700;color:var(–coral);background:var(–coral-bg);padding:3px 9px;border-radius:20px;text-transform:uppercase;letter-spacing:.03em;}
+.banquet-ledger-app .report-ok-pill{font-size:11px;font-weight:700;color:var(–teal);background:var(–teal-bg);padding:3px 9px;border-radius:20px;text-transform:uppercase;letter-spacing:.03em;}
+.banquet-ledger-app .report-session-row{display:flex;gap:14px;align-items:center;padding:9px 12px;border-radius:6px;margin-bottom:6px;background:#faf5ea;}
+.banquet-ledger-app .report-session-row.empty{background:#fff3ee;}
+.banquet-ledger-app .report-session-row .rs-sess{font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.03em;min-width:80px;color:var(–plum);}
+.banquet-ledger-app .report-session-row.empty .rs-sess{color:var(–coral);}
+.banquet-ledger-app .report-session-row .rs-detail{font-size:13px;color:var(–ink);}
+
+/* Payment report */
+.banquet-ledger-app .payment-summary-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px;}
+.banquet-ledger-app .payment-summary-card{border-radius:10px;padding:16px;text-align:center;box-shadow:var(–shadow);}
+.banquet-ledger-app .payment-summary-card .psc-num{font-family:‘Fraunces’,serif;font-size:28px;font-weight:700;}
+.banquet-ledger-app .payment-summary-card .psc-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-top:4px;}
+.banquet-ledger-app .payment-summary-card.alert-not-paid{background:var(–coral-bg);color:var(–coral);}
+.banquet-ledger-app .payment-summary-card.alert-advance{background:var(–amber-bg);color:var(–amber);}
+.banquet-ledger-app .payment-summary-card.alert-fully{background:var(–teal-bg);color:var(–teal);}
+.banquet-ledger-app .payment-summary-card.alert-total{background:var(–paper-raised);color:var(–plum);border:1px solid var(–line-strong);}
+@media (max-width:700px){ .banquet-ledger-app .payment-summary-grid{grid-template-columns:1fr 1fr;} }
+.field input, .field select, .field textarea{
+border:1px solid var(–line-strong);
+border-radius:7px;
+padding:9px 11px;
+font-size:14px;
+background:#fff;
+color:var(–ink);
+}
+.field input:focus, .field select:focus, .field textarea:focus{
+outline:2px solid var(–brass);outline-offset:1px;border-color:var(–brass);
+}
+.field textarea{resize:vertical;min-height:80px;line-height:1.5;}
+.subhead{
+font-family:‘IBM Plex Mono’,monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;
+color:var(–plum-soft);margin:22px 0 4px;padding-top:16px;border-top:1px dashed var(–line-strong);
+}
+.subhead:first-child{margin-top:0;padding-top:0;border-top:none;}
+
+.amount-box{
+background:var(–amber-bg);border:1px solid var(–brass-soft);border-radius:8px;
+padding:16px 18px;display:flex;flex-wrap:wrap;gap:22px;margin-top:6px;
+}
+.amount-box .item .k{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#7a5f22;font-weight:600;}
+.amount-box .item .v{font-family:‘IBM Plex Mono’,monospace;font-size:18px;font-weight:600;color:var(–ink);}
+
+.banquet-ledger-app .mini-form-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0 4px;}
+.banquet-ledger-app .mini-form-row input{
+border:1px solid var(–line-strong);border-radius:7px;padding:9px 11px;font-size:13px;
+font-family:‘Inter’,sans-serif;background:var(–paper-raised);color:var(–ink);
+}
+.banquet-ledger-app .mini-log{margin:6px 0 14px;}
+.banquet-ledger-app .mini-log-row{font-size:12.5px;color:var(–ink);padding:6px 10px;background:#faf5ea;border-radius:6px;margin-bottom:4px;}
+
+.banquet-ledger-app .session-price-row{display:flex;align-items:center;gap:10px;padding:9px 12px;background:#faf5ea;border-radius:7px;margin-bottom:8px;}
+.banquet-ledger-app .session-price-row .spr-label{font-weight:700;font-size:12.5px;color:var(–plum);min-width:74px;text-transform:uppercase;letter-spacing:.03em;}
+.banquet-ledger-app .session-price-row input{
+border:1px solid var(–line-strong);border-radius:6px;padding:7px 9px;font-size:13px;
+font-family:‘Inter’,sans-serif;background:var(–paper-raised);color:var(–ink);width:100px;
+}
+.banquet-ledger-app .session-price-row .spr-x, .banquet-ledger-app .session-price-row .spr-eq{color:#a89e8a;font-size:13px;}
+.banquet-ledger-app .session-price-row .spr-total{margin-left:auto;font-weight:700;font-size:14px;color:var(–teal);min-width:90px;text-align:right;}
+.banquet-ledger-app .session-price-grandtotal{margin-top:6px;font-weight:700;font-size:14.5px;color:var(–plum);text-align:right;}
+
+.btn{
+border-radius:7px;padding:10px 18px;font-size:14px;font-weight:600;border:1px solid transparent;
+}
+.btn-primary{background:var(–plum);color:#fff;}
+.btn-primary:hover{background:#5c2f59;}
+.btn-ghost{background:transparent;border-color:var(–line-strong);color:var(–ink);}
+.btn-ghost:hover{background:#efe7d6;}
+.btn-sm{padding:6px 12px;font-size:12px;border-radius:6px;}
+.btn-row{display:flex;gap:10px;margin-top:22px;align-items:center;}
+.form-msg{font-size:13px;font-weight:600;}
+.form-msg.ok{color:var(–teal);}
+.form-msg.err{color:var(–coral);}
+
+/* ––––– Status badges ––––– */
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:.02em;}
+.badge::before{content:””;width:6px;height:6px;border-radius:50%;background:currentColor;}
+.badge.paid{background:var(–teal-bg);color:var(–teal);}
+.badge.advance{background:var(–amber-bg);color:var(–amber);}
+.badge.unpaid{background:var(–coral-bg);color:var(–coral);}
+
+/* ––––– Table ––––– */
+.table-toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px;}
+.table-toolbar select, .table-toolbar input{
+border:1px solid var(–line-strong);border-radius:7px;padding:8px 10px;font-size:13px;background:#fff;
+}
+table{width:100%;border-collapse:collapse;background:var(–paper-raised);border-radius:var(–radius);overflow:hidden;box-shadow:var(–shadow);}
+thead th{
+text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#8a7c86;
+padding:12px 14px;border-bottom:2px solid var(–line);background:#f3ecdf;
+}
+tbody td{padding:13px 14px;border-bottom:1px solid var(–line);font-size:13.5px;vertical-align:top;}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr:hover{background:#faf5ea;}
+.cell-name{font-weight:600;}
+.cell-sub{font-size:12px;color:#8a7c86;margin-top:2px;}
+.row-actions{display:flex;gap:6px;}
+.empty-state{padding:50px 20px;text-align:center;color:#8a7c86;}
+.empty-state h3{color:var(–ink);margin-bottom:6px;}
+
+/* ––––– Hall chart (grid) ––––– */
+.chart-controls{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap;}
+.chart-jump-group{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap;}
+.chart-controls h3{font-size:16px;min-width:170px;text-align:center;}
+.chart-wrap{overflow-x:auto;border:1px solid var(–line);border-radius:var(–radius);background:var(–paper-raised);box-shadow:var(–shadow);}
+.chart-grid{display:grid;border-collapse:collapse;}
+.chart-hallname{
+position:sticky;left:0;background:var(–plum);color:#fff;
+padding:10px 12px;font-size:12px;font-weight:600;display:flex;align-items:center;
+border-bottom:1px solid rgba(255,255,255,0.15);z-index:2;
+}
+.chart-daylabel{
+padding:8px 4px;text-align:center;font-size:10.5px;color:#8a7c86;background:#f3ecdf;
+border-bottom:2px solid var(–line);border-left:1px solid var(–line);font-family:‘IBM Plex Mono’,monospace;
+}
+.chart-daylabel.weekend{color:var(–coral);}
+.chart-cell{
+border-bottom:1px solid var(–line);border-left:1px solid var(–line);
+min-height:56px;padding:5px;font-size:10.5px;cursor:pointer;position:relative;background:#fff;
+}
+.chart-cell:hover{background:#faf5ea;}
+.chart-cell.booked{padding:0;cursor:default;display:flex;flex-direction:column;}
+.chart-card{
+flex:1;width:100%;border-radius:5px 5px 0 0;padding:6px 7px;color:#fff;display:flex;flex-direction:column;justify-content:center;gap:2px;cursor:pointer;
+}
+.chart-card.paid{background:var(–teal);}
+.chart-card.advance{background:var(–amber);color:#2b220a;}
+.chart-card.unpaid{background:var(–coral);}
+.chart-card .nm{font-weight:700;font-size:11px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.chart-card .px{font-size:9.5px;opacity:.9;}
+.chart-book-open-btn{
+width:100%;border:none;border-radius:0 0 5px 5px;background:var(–brass);color:#2b220a;
+font-size:9.5px;font-weight:700;padding:3px 4px;cursor:pointer;text-transform:uppercase;letter-spacing:.02em;
+}
+.chart-book-open-btn:hover{background:#c99a3f;}
+.chart-legend{display:flex;gap:16px;margin-top:14px;font-size:12px;color:#6b5d6a;flex-wrap:wrap;}
+.chart-legend span{display:flex;align-items:center;gap:6px;}
+.chart-legend i{width:10px;height:10px;border-radius:3px;display:inline-block;}
+
+/* ––––– Halls manager ––––– */
+.hall-list{display:flex;flex-direction:column;gap:8px;margin-top:14px;}
+.hall-row{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(–line);border-radius:7px;padding:9px 12px;}
+.hall-row input{flex:1;border:none;background:transparent;font-size:14px;font-weight:600;}
+.hall-row input:focus{outline:none;}
+.add-hall-row{display:flex;gap:10px;margin-top:16px;}
+.add-hall-row input{flex:1;}
+
+/* ––––– Modal ––––– */
+.modal-backdrop{
+display:none;position:fixed;inset:0;background:rgba(36,27,47,0.45);z-index:50;
+align-items:center;justify-content:center;padding:20px;
+}
+.modal-backdrop.active{display:flex;}
+.modal{background:var(–paper-raised);border-radius:12px;max-width:640px;width:100%;max-height:88vh;overflow-y:auto;padding:28px;box-shadow:0 12px 40px rgba(0,0,0,.25);}
+.modal-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px;}
+.modal-close{background:none;border:none;font-size:20px;color:#8a7c86;line-height:1;padding:4px;}
+
+.sync-status{display:flex;align-items:center;gap:8px;font-size:12px;margin-top:4px;}
+.sync-status.done{color:var(–teal);}
+.sync-status.pending{color:var(–amber);}
+.sync-status.err{color:var(–coral);}
+
+@media (max-width: 860px){
+.shell{flex-direction:column;}
+.sidebar{width:100%;flex-direction:row;flex-wrap:wrap;padding:16px;align-items:center;}
+.brand{border-bottom:none;padding-bottom:0;width:100%;}
+nav{flex-direction:row;flex-wrap:wrap;}
+.sidebar-foot{display:none;}
+.main{padding:22px 18px;}
+.form-grid{grid-template-columns:1fr;}
+}
+
+</style>
+
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="eyebrow">Function &amp; Catering</div>
+      <h1 id="brand-title">Your Hotel Name</h1>
+      <div class="tag">Banquet Ledger — bookings, menus &amp; payments</div>
+    </div>
+    <nav>
+      <button class="nav-btn active" data-view="new"><span class="nav-num">01</span>&nbsp; New Booking</button>
+      <button class="nav-btn" data-view="list"><span class="nav-num">02</span>&nbsp; All Bookings</button>
+      <button class="nav-btn" data-view="chart"><span class="nav-num">03</span>&nbsp; Hall Chart</button>
+      <button class="nav-btn" data-view="report"><span class="nav-num">04</span>&nbsp; Daily Report</button>
+      <button class="nav-btn" data-view="payments"><span class="nav-num">05</span>&nbsp; Payment Report</button>
+      <button class="nav-btn" data-view="paid-done"><span class="nav-num">06</span>&nbsp; Payment Done</button>
+      <button class="nav-btn" data-view="halls"><span class="nav-num">07</span>&nbsp; Hotel &amp; Halls</button>
+    </nav>
+    <div class="sidebar-foot">
+      Data is shared live across every device via Firebase. Payments marked as advance or fully paid can be added to Google Calendar from the booking record.
+    </div>
+  </aside>
+
+  <main class="main">
+
+```
+<!-- ============ VIEW: NEW / EDIT BOOKING ============ -->
+<section class="view active" id="view-new">
+  <div class="view-head">
+    <div class="eyebrow" id="form-mode-label">Capture</div>
+    <h2 id="form-title">New Event Booking</h2>
+    <p>Enter the client, hall, menu and payment details. The amount due is calculated automatically from rate × pax — you can still edit the rate any time.</p>
+  </div>
+  <div class="card">
+    <form id="booking-form">
+      <input type="hidden" id="f-id">
+      <input type="hidden" id="f-bookingNo">
+
+      <div class="subhead">Customer details</div>
+      <div class="form-grid">
+        <div class="field"><label>Booking ID</label><div class="mono" id="booking-id-display" style="padding:9px 0;color:var(--brass);font-weight:600;">Assigned on save</div></div>
+        <div class="field"><label for="f-customerName">Customer name *</label><input id="f-customerName" required placeholder="e.g. Rohan Malhotra"></div>
+        <div class="field"><label for="f-companyName">Company name</label><input id="f-companyName" placeholder="e.g. Malhotra Textiles Pvt Ltd"></div>
+        <div class="field span2"><label for="f-address">Address</label><input id="f-address" placeholder="Billing / correspondence address"></div>
+        <div class="field"><label for="f-mobile">Mobile number *</label><input id="f-mobile" required placeholder="10-digit mobile"></div>
+        <div class="field"><label for="f-altMobileName">Alternate contact name</label><input id="f-altMobileName" placeholder="Name of alternate contact"></div>
+        <div class="field"><label for="f-altMobile">Alternate mobile number</label><input id="f-altMobile" placeholder="10-digit mobile"></div>
+      </div>
+
+      <div class="subhead">Event details</div>
+      <div class="form-grid">
+        <div class="field"><label for="f-hall">Banquet hall *</label><select id="f-hall" required></select></div>
+        <div class="field"><label for="f-eventDate">Event date *</label><input type="date" id="f-eventDate" required></div>
+        <div class="field"><label for="f-paxExpected">Pax expected</label><input type="number" min="0" id="f-paxExpected" placeholder="e.g. 250"></div>
+        <div class="field"><label for="f-paxConfirmed">Pax confirmed</label><input type="number" min="0" id="f-paxConfirmed" placeholder="e.g. 220"></div>
+        <div class="field span2">
+          <label>Sessions required <span class="hint">— toggle each session this booking covers (e.g. a full-day conference can need all four)</span></label>
+          <div class="session-toggle-row" id="session-toggles">
+            <label class="session-switch"><input type="checkbox" id="f-sess-Breakfast"><span class="switch-track"></span><span class="switch-label">Breakfast</span></label>
+            <label class="session-switch"><input type="checkbox" id="f-sess-Lunch"><span class="switch-track"></span><span class="switch-label">Lunch</span></label>
+            <label class="session-switch"><input type="checkbox" id="f-sess-Hi-Tea"><span class="switch-track"></span><span class="switch-label">Hi-Tea</span></label>
+            <label class="session-switch"><input type="checkbox" id="f-sess-Dinner"><span class="switch-track"></span><span class="switch-label">Dinner</span></label>
+          </div>
+          <div class="hint" id="session-clash-msg" style="color:var(--coral);margin-top:6px;"></div>
+        </div>
+        <div class="field span2" id="session-payment-fields">
+          <label>Session-wise pricing <span class="hint">— toggle a session above to set its pax and rate; the total below is the sum of all sessions</span></label>
+          <div class="session-price-row" id="price-box-Breakfast" style="display:none;">
+            <span class="spr-label">Breakfast</span>
+            <input type="number" min="0" id="f-price-pax-Breakfast" placeholder="Pax">
+            <span class="spr-x">×</span>
+            <input type="number" min="0" step="0.01" id="f-price-rate-Breakfast" placeholder="Rate (₹)">
+            <span class="spr-eq">=</span>
+            <span class="spr-total mono" id="f-price-total-Breakfast">₹0</span>
+          </div>
+          <div class="session-price-row" id="price-box-Lunch" style="display:none;">
+            <span class="spr-label">Lunch</span>
+            <input type="number" min="0" id="f-price-pax-Lunch" placeholder="Pax">
+            <span class="spr-x">×</span>
+            <input type="number" min="0" step="0.01" id="f-price-rate-Lunch" placeholder="Rate (₹)">
+            <span class="spr-eq">=</span>
+            <span class="spr-total mono" id="f-price-total-Lunch">₹0</span>
+          </div>
+          <div class="session-price-row" id="price-box-Hi-Tea" style="display:none;">
+            <span class="spr-label">Hi-Tea</span>
+            <input type="number" min="0" id="f-price-pax-Hi-Tea" placeholder="Pax">
+            <span class="spr-x">×</span>
+            <input type="number" min="0" step="0.01" id="f-price-rate-Hi-Tea" placeholder="Rate (₹)">
+            <span class="spr-eq">=</span>
+            <span class="spr-total mono" id="f-price-total-Hi-Tea">₹0</span>
+          </div>
+          <div class="session-price-row" id="price-box-Dinner" style="display:none;">
+            <span class="spr-label">Dinner</span>
+            <input type="number" min="0" id="f-price-pax-Dinner" placeholder="Pax">
+            <span class="spr-x">×</span>
+            <input type="number" min="0" step="0.01" id="f-price-rate-Dinner" placeholder="Rate (₹)">
+            <span class="spr-eq">=</span>
+            <span class="spr-total mono" id="f-price-total-Dinner">₹0</span>
+          </div>
+          <div class="hint" id="no-session-price-hint">Select at least one session above to set its pricing.</div>
+          <div class="session-price-grandtotal" id="session-price-grandtotal" style="display:none;">Booking total: <span class="mono" id="session-price-grandtotal-value">₹0</span></div>
+        </div>
+        <div class="field span2" id="session-menu-fields">
+          <label>Menu — by session <span class="hint">— toggle a session above to reveal its own menu box</span></label>
+          <div class="field" id="menu-box-Breakfast" style="display:none;margin-bottom:12px;">
+            <label for="f-menu-Breakfast" style="text-transform:none;font-size:12px;color:var(--brass);">Breakfast menu</label>
+            <textarea id="f-menu-Breakfast" placeholder="e.g. Live dosa counter, idli-sambar, fresh juice, tea/coffee"></textarea>
+          </div>
+          <div class="field" id="menu-box-Lunch" style="display:none;margin-bottom:12px;">
+            <label for="f-menu-Lunch" style="text-transform:none;font-size:12px;color:var(--brass);">Lunch menu</label>
+            <textarea id="f-menu-Lunch" placeholder="e.g. Dal makhani, Veg kolhapuri, Butter naan, Jeera rice, Salad"></textarea>
+          </div>
+          <div class="field" id="menu-box-Hi-Tea" style="display:none;margin-bottom:12px;">
+            <label for="f-menu-Hi-Tea" style="text-transform:none;font-size:12px;color:var(--brass);">Hi-Tea menu</label>
+            <textarea id="f-menu-Hi-Tea" placeholder="e.g. Samosa, cookies, tea/coffee, biscuits"></textarea>
+          </div>
+          <div class="field" id="menu-box-Dinner" style="display:none;">
+            <label for="f-menu-Dinner" style="text-transform:none;font-size:12px;color:var(--brass);">Dinner menu</label>
+            <textarea id="f-menu-Dinner" placeholder="e.g. Welcome drink: Watermelon cooler&#10;Starters: Paneer tikka, Corn seekh, Hara bhara kebab&#10;Main course: Dal makhani, Veg biryani, Butter naan&#10;Dessert: Gulab jamun, Live chocolate fountain"></textarea>
+          </div>
+          <div class="hint" id="no-session-menu-hint">Select at least one session above to add its menu.</div>
+        </div>
+      </div>
+
+      <div class="subhead">Payment</div>
+      <div class="form-grid">
+        <div class="field"><label for="f-rate">Rate per pax (₹) <span class="hint">— overall rate; optional if you set pricing per session below</span></label><input type="number" min="0" step="0.01" id="f-rate" placeholder="e.g. 1200"></div>
+        <div class="field"><label for="f-advancePaid">Amount paid in advance (₹)</label><input type="number" min="0" step="0.01" id="f-advancePaid" placeholder="0"></div>
+      </div>
+
+      <div class="amount-box" id="amount-box">
+        <div class="item"><div class="k">Billed pax</div><div class="v mono" id="calc-pax">0</div></div>
+        <div class="item"><div class="k">Total amount</div><div class="v mono" id="calc-total">₹0</div></div>
+        <div class="item"><div class="k">Advance paid</div><div class="v mono" id="calc-advance">₹0</div></div>
+        <div class="item"><div class="k">Balance due</div><div class="v mono" id="calc-balance">₹0</div></div>
+        <div class="item"><div class="k">Status</div><div class="v" id="calc-status">—</div></div>
+      </div>
+
+      <div class="btn-row">
+        <button type="submit" class="btn btn-primary" id="save-btn">Save booking</button>
+        <button type="button" class="btn btn-ghost" id="reset-btn">Clear form</button>
+        <span class="form-msg" id="form-msg"></span>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ VIEW: BOOKINGS LIST ============ -->
+<section class="view" id="view-list">
+  <div class="view-head">
+    <div class="eyebrow">Date-wise</div>
+    <h2>All Bookings</h2>
+    <p>Every captured event, sorted by date. Filter by hall or payment status, or search by customer / company.</p>
+  </div>
+  <div class="table-toolbar">
+    <input type="text" id="filter-search" placeholder="Search customer or company…">
+    <select id="filter-hall"><option value="">All halls</option></select>
+    <select id="filter-status">
+      <option value="">All payment statuses</option>
+      <option value="Fully Paid">Fully paid</option>
+      <option value="Advance Paid">Advance paid</option>
+      <option value="Not Paid">Not paid</option>
+    </select>
+    <button class="btn btn-ghost btn-sm" id="clear-filters">Clear filters</button>
+  </div>
+  <div id="list-wrap"></div>
+</section>
+
+<!-- ============ VIEW: HALL CHART ============ -->
+<section class="view" id="view-chart">
+  <div class="view-head">
+    <div class="eyebrow">Daily availability</div>
+    <h2>Hall Chart</h2>
+    <p>Every hall against every day of the month. Click an open cell to start a booking for that hall and date; click a booked cell to open it.</p>
+  </div>
+  <div class="chart-controls">
+    <button class="btn btn-ghost btn-sm" id="chart-prev">&larr; Prev</button>
+    <h3 id="chart-month-label"></h3>
+    <button class="btn btn-ghost btn-sm" id="chart-next">Next &rarr;</button>
+    <span class="chart-jump-group">
+      <button class="btn btn-ghost btn-sm" id="chart-jump-this-month">This Month</button>
+      <button class="btn btn-ghost btn-sm" id="chart-jump-next-month">Next Month</button>
+      <button class="btn btn-ghost btn-sm" id="chart-jump-next-year">Next Year</button>
+    </span>
+  </div>
+  <div class="chart-wrap"><div id="chart-grid"></div></div>
+  <div class="chart-legend">
+    <span><i style="background:var(--coral)"></i> Not paid</span>
+    <span><i style="background:var(--amber)"></i> Advance paid</span>
+    <span><i style="background:var(--teal)"></i> Fully paid</span>
+    <span><i style="background:#fff;border:1px solid var(--line-strong)"></i> Open</span>
+  </div>
+</section>
+
+<!-- ============ VIEW: DAILY REPORT ============ -->
+<section class="view" id="view-report">
+  <div class="view-head">
+    <div class="eyebrow">Operations</div>
+    <h2>Daily Report</h2>
+    <p>Pick a date to see every hall, session by session — booked or empty — plus which bookings still owe payment before the event. Empty sessions are flagged so they can be chased down and filled.</p>
+  </div>
+  <div class="chart-controls" style="justify-content:flex-start;gap:14px;">
+    <label style="font-size:12px;font-weight:600;color:var(--plum);text-transform:uppercase;letter-spacing:.04em;">Report date</label>
+    <input type="date" id="report-date-input" style="max-width:200px;">
+    <button class="btn btn-ghost btn-sm" id="report-today-btn">Today</button>
+    <button class="btn btn-ghost btn-sm" id="report-tomorrow-btn">Tomorrow</button>
+  </div>
+  <div id="report-body"></div>
+</section>
+
+<!-- ============ VIEW: PAYMENT REPORT ============ -->
+<section class="view" id="view-payments">
+  <div class="view-head">
+    <div class="eyebrow">Operations</div>
+    <h2>Payment Report</h2>
+    <p>Every booking, grouped by payment status. Not Paid and Advance Paid bookings are flagged so nothing slips through before the event date.</p>
+  </div>
+  <div class="chart-controls" style="justify-content:flex-start;gap:14px;flex-wrap:wrap;">
+    <label style="font-size:12px;font-weight:600;color:var(--plum);text-transform:uppercase;letter-spacing:.04em;">Filter</label>
+    <select id="payment-filter-select" style="max-width:220px;">
+      <option value="unpaid">Not fully paid (alerts)</option>
+      <option value="not-paid">Not Paid only</option>
+      <option value="advance">Advance Paid only</option>
+      <option value="fully">Fully Paid only</option>
+      <option value="all">All bookings</option>
+    </select>
+    <label style="font-size:12px;font-weight:600;color:var(--plum);text-transform:uppercase;letter-spacing:.04em;margin-left:10px;">Sort by</label>
+    <select id="payment-sort-select" style="max-width:200px;">
+      <option value="eventDate">Event date</option>
+      <option value="balance">Balance due (highest first)</option>
+    </select>
+  </div>
+  <div id="payment-report-body"></div>
+</section>
+
+<!-- ============ VIEW: PAYMENT DONE (date-wise, closed bookings) ============ -->
+<section class="view" id="view-paid-done">
+  <div class="view-head">
+    <div class="eyebrow">Operations</div>
+    <h2>Payment Done</h2>
+    <p>Bookings that reached full payment and were closed, grouped by the date they were paid off — not the event date.</p>
+  </div>
+  <div id="paid-done-body"></div>
+</section>
+
+<!-- ============ VIEW: MANAGE HOTEL & HALLS ============ -->
+<section class="view" id="view-halls">
+  <div class="view-head">
+    <div class="eyebrow">Setup</div>
+    <h2>Hotel &amp; Halls</h2>
+    <p>Set your hotel or venue name, and add, rename or remove the banquet halls available for booking. Removing a hall does not delete past bookings made against it.</p>
+  </div>
+  <div class="card" style="margin-bottom:20px;">
+    <div class="subhead" style="margin-top:0;">Hotel / venue name</div>
+    <div class="hall-row">
+      <input type="text" id="hotel-name-input" placeholder="e.g. Taj Continental">
+    </div>
+    <div class="hint" style="margin-top:8px;">Shown at the top of the sidebar and included in the Google Calendar event.</div>
+  </div>
+  <div class="card">
+    <div class="subhead" style="margin-top:0;">Banquet halls</div>
+    <div class="hall-list" id="hall-list"></div>
+    <div class="add-hall-row">
+      <input type="text" id="new-hall-name" placeholder="New hall name, e.g. Emerald Lawn">
+      <button class="btn btn-primary btn-sm" id="add-hall-btn">Add hall</button>
+    </div>
+  </div>
+</section>
+```
+
+  </main>
+</div>
+
+<!-- ============ BOOKING DETAIL MODAL ============ -->
+
+<div class="modal-backdrop" id="modal-backdrop">
+  <div class="modal" id="modal-body"></div>
+</div>
+
+<script>
+(function(){
+
+  /* ---------------- State ---------------- */
+  let hotelName = "Best Western Ashoka, Lakdi Ka Pul";
+  let halls = ["Emerald Hall", "Sapphire Hall", "Garden Lawn"];
+  const SESSIONS = ["Breakfast","Lunch","Hi-Tea","Dinner"];
+  let bookings = []; // {id, bookingNo, customerName, companyName, address, mobile, altMobileName, altMobile,
+                      //  hall, eventDate, sessions:{Breakfast:bool,Lunch:bool,'Hi-Tea':bool,Dinner:bool},
+                      //  paxExpected, paxConfirmed, menu, rate, advancePaid,
+                      //  calendarEventId, calendarStatus}
+  let nextBookingSeq = 1;
+  let editingId = null;
+  let chartMonth = new Date(); chartMonth.setDate(1);
+
+  const $ = (sel) => document.querySelector(sel);
+  const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+  const fmtMoney = (n) => "₹" + (Math.round((n||0)*100)/100).toLocaleString('en-IN');
+  const fmtBookingNo = (n) => 'BQT-' + String(n).padStart(4,'0');
+
+  /* ---------------- Storage (Firebase Firestore — shared live across every device) ---------------- */
+  // Data model:
+  //   settings/main            { hotelName, halls: [...], nextBookingSeq }
+  //   bookings/{autoId}        one document per booking (b.id === Firestore doc id)
+  const fb = window.__bqtFirebase;
+  const settingsRef = fb.doc(fb.db, 'settings', 'main');
+  const bookingsCol = fb.collection(fb.db, 'bookings');
+  let firebaseReady = false;
+  let suppressNextBookingsSnapshot = false; // avoids a redundant re-render right after our own write
+
+  function showFirebaseStatus(msg, isError){
+    let el = document.getElementById('firebase-status-banner');
+    if(!el){
+      el = document.createElement('div');
+      el.id = 'firebase-status-banner';
+      el.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:9999;padding:8px 16px;font:600 12.5px Inter,sans-serif;text-align:center;';
+      document.body.prepend(el);
+    }
+    el.textContent = msg;
+    el.style.background = isError ? '#B5473B' : '#1F6F5C';
+    el.style.color = '#fff';
+    el.style.display = msg ? 'block' : 'none';
+  }
+
+  async function loadState(){
+    try{
+      const snap = await fb.getDoc(settingsRef);
+      if(snap.exists()){
+        const data = snap.data();
+        if(data.hotelName) hotelName = data.hotelName;
+        if(Array.isArray(data.halls) && data.halls.length) halls = data.halls;
+        if(typeof data.nextBookingSeq === 'number') nextBookingSeq = data.nextBookingSeq;
+      } else {
+        // First-ever load for this project: seed the settings doc so every device starts consistent.
+        await fb.setDoc(settingsRef, { hotelName, halls, nextBookingSeq });
+      }
+    }catch(e){
+      console.error('Failed to load settings from Firebase', e);
+      showFirebaseStatus('⚠ Could not connect to the shared database — check your internet connection and reload.', true);
+    }
+
+    // Live subscription: any booking added/edited/deleted on ANY device updates this page instantly.
+    fb.onSnapshot(fb.query(bookingsCol, fb.orderBy('eventDate','asc')), (snapshot)=>{
+      if(suppressNextBookingsSnapshot){ suppressNextBookingsSnapshot = false; }
+      bookings = snapshot.docs.map(d=> ({ id: d.id, ...d.data() }));
+      // Backfill booking numbers + session objects for any legacy-shaped documents
+      let backfilled = false;
+      bookings.forEach(b=>{
+        if(!b.sessions){ b.sessions = { Breakfast:false, Lunch:false, 'Hi-Tea':false, Dinner:false }; backfilled = true; }
+      });
+      firebaseReady = true;
+      showFirebaseStatus('');
+      renderAll();
+      if(backfilled){ /* shapes only, no id/bookingNo collisions possible — no write-back needed */ }
+    }, (err)=>{
+      console.error('Bookings live-sync error', err);
+      showFirebaseStatus('⚠ Lost connection to the shared database — showing last-known data. Reload to retry.', true);
+    });
+
+    // Live subscription for settings too, so a hall/hotel-name change on another device shows up here.
+    fb.onSnapshot(settingsRef, (snap)=>{
+      if(!snap.exists()) return;
+      const data = snap.data();
+      if(data.hotelName) hotelName = data.hotelName;
+      if(Array.isArray(data.halls) && data.halls.length) halls = data.halls;
+      if(typeof data.nextBookingSeq === 'number') nextBookingSeq = data.nextBookingSeq;
+      if(firebaseReady) renderAll();
+    });
+  }
+
+  async function saveHotelName(){
+    try{ await fb.setDoc(settingsRef, { hotelName }, { merge: true }); }
+    catch(e){ console.error('Failed to save hotel name', e); showFirebaseStatus('⚠ Could not save — check your connection.', true); }
+  }
+  async function saveHalls(){
+    try{ await fb.setDoc(settingsRef, { halls }, { merge: true }); }
+    catch(e){ console.error('Failed to save halls', e); showFirebaseStatus('⚠ Could not save — check your connection.', true); }
+  }
+  // Bookings are saved individually per-document rather than as one big array, so two devices
+  // editing different bookings at the same time never clobber each other's changes.
+  // Use saveOneBooking(b) for the common case (one booking changed); saveBookings() is reserved
+  // for genuine bulk operations (e.g. a hall rename cascading across many bookings at once).
+  async function saveOneBooking(b){
+    try{
+      const { id, ...data } = b;
+      if(id && id.startsWith('bk_')){
+        const docRef = await fb.addDoc(bookingsCol, data);
+        b.id = docRef.id; // adopt the real Firestore id locally so future saves target the right doc
+      } else {
+        suppressNextBookingsSnapshot = true;
+        await fb.setDoc(fb.doc(bookingsCol, id), data, { merge: false });
+      }
+    }catch(e){
+      console.error('Failed to save booking to Firebase', e);
+      showFirebaseStatus('⚠ Could not save your changes — check your connection and try again.', true);
+    }
+  }
+  async function saveBookings(){
+    try{
+      const batch = fb.writeBatch(fb.db);
+      let wroteAny = false;
+      for(const b of bookings){
+        const { id, ...data } = b;
+        if(id && !id.startsWith('bk_')){
+          batch.set(fb.doc(bookingsCol, id), data, { merge: false });
+          wroteAny = true;
+        }
+      }
+      if(wroteAny){ suppressNextBookingsSnapshot = true; await batch.commit(); }
+      const fresh = bookings.filter(b=> b.id && b.id.startsWith('bk_'));
+      for(const b of fresh){
+        const { id, ...data } = b;
+        const docRef = await fb.addDoc(bookingsCol, data);
+        b.id = docRef.id;
+      }
+    }catch(e){
+      console.error('Failed to save bookings to Firebase', e);
+      showFirebaseStatus('⚠ Could not save your changes — check your connection and try again.', true);
+    }
+  }
+  async function deleteBookingRemote(id){
+    try{ await fb.deleteDoc(fb.doc(bookingsCol, id)); }
+    catch(e){ console.error('Failed to delete booking', e); showFirebaseStatus('⚠ Could not delete — check your connection.', true); }
+  }
+  async function saveNextSeq(){
+    try{ await fb.setDoc(settingsRef, { nextBookingSeq }, { merge: true }); }
+    catch(e){ console.error('Failed to save booking sequence', e); }
+  }
+
+  /* ---------------- Nav ---------------- */
+  $$('.nav-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      $$('.nav-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      $$('.view').forEach(v=>v.classList.remove('active'));
+      $('#view-'+btn.dataset.view).classList.add('active');
+      if(btn.dataset.view==='list') renderList();
+      if(btn.dataset.view==='chart') renderChart();
+      if(btn.dataset.view==='halls') renderHallsManager();
+      if(btn.dataset.view==='report') renderReport();
+      if(btn.dataset.view==='payments') renderPaymentReport();
+      if(btn.dataset.view==='paid-done') renderPaidDoneReport();
+    });
+  });
+
+  /* ---------------- Calculation helpers ---------------- */
+  /* ---------------- Session helpers ---------------- */
+  function readSessionsFromForm(){
+    const s = {};
+    SESSIONS.forEach(name=>{ s[name] = $('#f-sess-'+name).checked; });
+    return s;
+  }
+  function writeSessionsToForm(sessions){
+    SESSIONS.forEach(name=>{ $('#f-sess-'+name).checked = !!(sessions && sessions[name]); });
+  }
+  function sessionsLabel(sessions){
+    if(!sessions) return '—';
+    const on = SESSIONS.filter(s=> sessions[s]);
+    return on.length ? on.join(', ') : 'None selected';
+  }
+  function sessionPillsHtml(sessions){
+    return SESSIONS.map(s=>{
+      const isOn = sessions && sessions[s];
+      return `<span class="session-pill ${isOn?'on':'off'}">${escapeHtml(s)}</span>`;
+    }).join('');
+  }
+  // Per-session menus HTML block for the booking modal — only shows sessions actually booked
+  function sessionMenusHtml(b){
+    const sessions = b.sessions || {};
+    const menus = b.menus || {};
+    const activeSessions = SESSIONS.filter(s=> sessions[s]);
+    if(activeSessions.length===0){
+      return `<div style="white-space:pre-wrap;background:#faf5ea;border:1px solid var(--line);border-radius:7px;padding:12px 14px;font-size:13px;line-height:1.6;">${escapeHtml(b.menu)||'—'}</div>`;
+    }
+    return activeSessions.map(s=>{
+      const text = menus[s] || (s==='Dinner' && !Object.keys(menus).length ? (b.menu||'') : '');
+      return `<div style="margin-bottom:10px;">
+        <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--brass);margin-bottom:4px;">${escapeHtml(s)}</div>
+        <div style="white-space:pre-wrap;background:#faf5ea;border:1px solid var(--line);border-radius:7px;padding:10px 14px;font-size:13px;line-height:1.6;">${escapeHtml(text)||'—'}</div>
+      </div>`;
+    }).join('');
+  }
+  // Returns array of other bookings that clash: same hall, same date, and share at least one selected session
+  function findSessionClashes(hall, eventDate, sessions, excludeId){
+    if(!hall || !eventDate) return [];
+    return bookings.filter(b=>{
+      if(b.id===excludeId) return false;
+      if(b.hall!==hall || b.eventDate!==eventDate) return false;
+      const bs = b.sessions || {};
+      return SESSIONS.some(s=> sessions[s] && bs[s]);
+    });
+  }
+  function updateClashPreview(){
+    const hall = $('#f-hall').value;
+    const eventDate = $('#f-eventDate').value;
+    const sessions = readSessionsFromForm();
+    const msgEl = $('#session-clash-msg');
+    const clashes = findSessionClashes(hall, eventDate, sessions, editingId);
+    if(clashes.length){
+      const names = clashes.map(c=> `${c.customerName} (${fmtBookingNo(c.bookingNo)})`).join(', ');
+      msgEl.textContent = `⚠ Session clash with existing booking: ${names}`;
+    } else {
+      msgEl.textContent = '';
+    }
+    return clashes;
+  }
+  ['f-hall','f-eventDate'].forEach(id=> $('#'+id).addEventListener('change', updateClashPreview));
+  SESSIONS.forEach(s=> $('#f-sess-'+s).addEventListener('change', updateClashPreview));
+
+  function updateMenuBoxVisibility(){
+    let anyChecked = false;
+    SESSIONS.forEach(s=>{
+      const checked = $('#f-sess-'+s).checked;
+      if(checked) anyChecked = true;
+      $('#menu-box-'+s).style.display = checked ? '' : 'none';
+    });
+    $('#no-session-menu-hint').style.display = anyChecked ? 'none' : '';
+  }
+  SESSIONS.forEach(s=> $('#f-sess-'+s).addEventListener('change', updateMenuBoxVisibility));
+
+  /* ---------------- Session-wise payment prompting ---------------- */
+  function updateSessionPriceRowTotal(s){
+    const paxEl = $('#f-price-pax-'+s), rateEl = $('#f-price-rate-'+s), totalEl = $('#f-price-total-'+s);
+    if(!paxEl || !rateEl || !totalEl) return;
+    const pax = Number(paxEl.value)||0, rate = Number(rateEl.value)||0;
+    totalEl.textContent = fmtMoney(pax*rate);
+  }
+  function updateSessionPriceGrandTotal(){
+    let grand = 0, anyFilled = false;
+    SESSIONS.forEach(s=>{
+      if(!$('#f-sess-'+s).checked) return;
+      const pax = Number($('#f-price-pax-'+s).value)||0, rate = Number($('#f-price-rate-'+s).value)||0;
+      if(pax>0 || rate>0) anyFilled = true;
+      grand += pax*rate;
+    });
+    $('#session-price-grandtotal').style.display = anyFilled ? '' : 'none';
+    $('#session-price-grandtotal-value').textContent = fmtMoney(grand);
+    if(anyFilled) refreshAmountBox();
+  }
+  function updateSessionPriceVisibility(){
+    let anyChecked = false;
+    const overallPax = Number($('#f-paxConfirmed').value) || Number($('#f-paxExpected').value) || '';
+    const overallRate = $('#f-rate').value || '';
+    SESSIONS.forEach(s=>{
+      const checked = $('#f-sess-'+s).checked;
+      const box = $('#price-box-'+s);
+      const wasHidden = box.style.display === 'none';
+      if(checked) anyChecked = true;
+      box.style.display = checked ? '' : 'none';
+      if(checked && wasHidden){
+        const paxEl = $('#f-price-pax-'+s), rateEl = $('#f-price-rate-'+s);
+        if(!paxEl.value && overallPax) paxEl.value = overallPax;
+        if(!rateEl.value && overallRate) rateEl.value = overallRate;
+        updateSessionPriceRowTotal(s);
+      }
+    });
+    $('#no-session-price-hint').style.display = anyChecked ? 'none' : '';
+    updateSessionPriceGrandTotal();
+  }
+  SESSIONS.forEach(s=> $('#f-sess-'+s).addEventListener('change', updateSessionPriceVisibility));
+  SESSIONS.forEach(s=>{
+    $('#f-price-pax-'+s).addEventListener('input', ()=>{ updateSessionPriceRowTotal(s); updateSessionPriceGrandTotal(); });
+    $('#f-price-rate-'+s).addEventListener('input', ()=>{ updateSessionPriceRowTotal(s); updateSessionPriceGrandTotal(); });
+  });
+
+  function calc(b){
+    const basePax = (b.paxConfirmed && Number(b.paxConfirmed) > 0) ? Number(b.paxConfirmed) : Number(b.paxExpected)||0;
+    const extraPaxList = Array.isArray(b.extraPax) ? b.extraPax : [];
+    const extraPaxTotal = extraPaxList.reduce((sum,e)=> sum + (Number(e.qty)||0), 0);
+    const pax = basePax + extraPaxTotal;
+    // Session-wise pricing (b.sessionPricing = {SessionName: {pax, rate}}) takes priority when present
+    // for that session; sessions without their own pricing fall back to the booking-level rate × pax.
+    const sessionPricing = b.sessionPricing || {};
+    const activeSessions = SESSIONS.filter(s=> b.sessions && b.sessions[s]);
+    const hasAnySessionPricing = activeSessions.some(s=> sessionPricing[s] && (Number(sessionPricing[s].rate)>0 || Number(sessionPricing[s].pax)>0));
+    let total;
+    if(hasAnySessionPricing){
+      total = activeSessions.reduce((sum,s)=>{
+        const sp = sessionPricing[s];
+        if(sp && (Number(sp.rate)>0 || Number(sp.pax)>0)){
+          return sum + (Number(sp.pax)||0) * (Number(sp.rate)||0);
+        }
+        return sum + pax * (Number(b.rate)||0);
+      }, 0);
+    } else {
+      total = (Number(b.rate)||0) * pax;
+    }
+    const paymentsList = Array.isArray(b.payments) ? b.payments : [];
+    const advance = paymentsList.reduce((sum,p)=> sum + (Number(p.amount)||0), 0) || Number(b.advancePaid)||0;
+    const balance = Math.max(0, total - advance);
+    let status = 'Not Paid';
+    if(total>0 && advance>=total) status='Fully Paid';
+    else if(advance>0) status='Advance Paid';
+    return {pax, basePax, extraPaxTotal, total, advance, balance, status, hasAnySessionPricing};
+  }
+  function localDateStr(d){
+    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  }
+
+  /* Add an extra-plate entry to a booking, save, and re-evaluate closed state */
+  async function addExtraPax(bookingId, qty, note){
+    const b = bookings.find(x=>x.id===bookingId);
+    if(!b || !qty || qty<=0) return;
+    if(!Array.isArray(b.extraPax)) b.extraPax = [];
+    b.extraPax.push({ qty: Number(qty), note: note||'', addedAt: localDateStr(new Date()) });
+    await settleAndMaybeClose(b);
+  }
+
+  /* Record a payment against a booking, save, and re-evaluate closed state */
+  const PAYMENT_MODES = ["Cash","Credit Card","UPI","Bill to Company"];
+  async function addPayment(bookingId, amount, note, dateStr, mode){
+    const b = bookings.find(x=>x.id===bookingId);
+    if(!b || !amount || amount<=0) return;
+    if(!Array.isArray(b.payments)) b.payments = [];
+    b.payments.push({ amount: Number(amount), note: note||'', date: dateStr || localDateStr(new Date()), mode: mode || PAYMENT_MODES[0] });
+    await settleAndMaybeClose(b);
+  }
+
+  /* After any pax/payment change: recompute status, auto-close when fully paid, save */
+  async function settleAndMaybeClose(b){
+    const c = calc(b);
+    if(c.status==='Fully Paid' && !b.closed){
+      b.closed = true;
+      b.closedAt = localDateStr(new Date());
+    } else if(c.status!=='Fully Paid' && b.closed){
+      b.closed = false;
+      b.closedAt = null;
+    }
+    bookings = bookings.map(x=> x.id===b.id ? b : x);
+    await saveOneBooking(b);
+  }
+  function statusClass(status){
+    if(status==='Fully Paid') return 'paid';
+    if(status==='Advance Paid') return 'advance';
+    return 'unpaid';
+  }
+
+  /* ---------------- Hall <select> population ---------------- */
+  function populateHallSelects(){
+    const sel = $('#f-hall');
+    const filterSel = $('#filter-hall');
+    const cur = sel.value;
+    sel.innerHTML = halls.map(h=>`<option value="${escapeHtml(h)}">${escapeHtml(h)}</option>`).join('');
+    if(halls.includes(cur)) sel.value = cur;
+    const curF = filterSel.value;
+    filterSel.innerHTML = `<option value="">All halls</option>` + halls.map(h=>`<option value="${escapeHtml(h)}">${escapeHtml(h)}</option>`).join('');
+    filterSel.value = curF;
+  }
+
+  function escapeHtml(s){
+    return (s||'').toString().replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  /* ---------------- Live amount box ---------------- */
+  function refreshAmountBox(){
+    const b = {
+      paxExpected: $('#f-paxExpected').value,
+      paxConfirmed: $('#f-paxConfirmed').value,
+      rate: $('#f-rate').value,
+      advancePaid: $('#f-advancePaid').value,
+      sessions: readSessionsFromForm(),
+      sessionPricing: {
+        Breakfast: { pax: $('#f-price-pax-Breakfast').value, rate: $('#f-price-rate-Breakfast').value },
+        Lunch: { pax: $('#f-price-pax-Lunch').value, rate: $('#f-price-rate-Lunch').value },
+        'Hi-Tea': { pax: $('#f-price-pax-Hi-Tea').value, rate: $('#f-price-rate-Hi-Tea').value },
+        Dinner: { pax: $('#f-price-pax-Dinner').value, rate: $('#f-price-rate-Dinner').value }
+      }
+    };
+    const c = calc(b);
+    $('#calc-pax').textContent = c.pax;
+    $('#calc-total').textContent = fmtMoney(c.total);
+    $('#calc-advance').textContent = fmtMoney(c.advance);
+    $('#calc-balance').textContent = fmtMoney(c.balance);
+    $('#calc-status').innerHTML = `<span class="badge ${statusClass(c.status)}">${c.status}</span>`;
+  }
+  ['f-paxExpected','f-paxConfirmed','f-rate','f-advancePaid'].forEach(id=>{
+    $('#'+id).addEventListener('input', refreshAmountBox);
+  });
+
+  /* ---------------- Form submit ---------------- */
+  $('#booking-form').addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    if(editingId){
+      const existingBooking = bookings.find(x=>x.id===editingId);
+      if(existingBooking && existingBooking.closed){
+        showFormMsg('This booking is fully paid and closed. It cannot be edited.', true);
+        return;
+      }
+    }
+    const hall = $('#f-hall').value;
+    const eventDate = $('#f-eventDate').value;
+    const sessions = readSessionsFromForm();
+    if(!SESSIONS.some(s=>sessions[s])){
+      showFormMsg('Select at least one session (Breakfast / Lunch / Hi-Tea / Dinner).', true);
+      return;
+    }
+    const clashes = findSessionClashes(hall, eventDate, sessions, editingId);
+    if(clashes.length){
+      const names = clashes.map(c=> `${c.customerName} (${fmtBookingNo(c.bookingNo)})`).join(', ');
+      showFormMsg(`Cannot save — session clash in ${hall} on this date with: ${names}. Change the hall, date, or sessions.`, true);
+      return;
+    }
+    const b = {
+      id: editingId || ('bk_' + Date.now() + '_' + Math.random().toString(36).slice(2,7)),
+      bookingNo: editingId ? (bookings.find(x=>x.id===editingId)||{}).bookingNo : nextBookingSeq,
+      customerName: $('#f-customerName').value.trim(),
+      companyName: $('#f-companyName').value.trim(),
+      address: $('#f-address').value.trim(),
+      mobile: $('#f-mobile').value.trim(),
+      altMobileName: $('#f-altMobileName').value.trim(),
+      altMobile: $('#f-altMobile').value.trim(),
+      hall: hall,
+      eventDate: eventDate,
+      sessions: sessions,
+      paxExpected: $('#f-paxExpected').value,
+      paxConfirmed: $('#f-paxConfirmed').value,
+      menus: {
+        Breakfast: $('#f-menu-Breakfast').value,
+        Lunch: $('#f-menu-Lunch').value,
+        'Hi-Tea': $('#f-menu-Hi-Tea').value,
+        Dinner: $('#f-menu-Dinner').value
+      },
+      sessionPricing: {
+        Breakfast: { pax: $('#f-price-pax-Breakfast').value, rate: $('#f-price-rate-Breakfast').value },
+        Lunch: { pax: $('#f-price-pax-Lunch').value, rate: $('#f-price-rate-Lunch').value },
+        'Hi-Tea': { pax: $('#f-price-pax-Hi-Tea').value, rate: $('#f-price-rate-Hi-Tea').value },
+        Dinner: { pax: $('#f-price-pax-Dinner').value, rate: $('#f-price-rate-Dinner').value }
+      },
+      rate: $('#f-rate').value,
+      advancePaid: $('#f-advancePaid').value,
+      calendarEventId: null,
+      calendarStatus: 'none'
+    };
+    const hasSessionPricing = SESSIONS.some(s=> b.sessions[s] && b.sessionPricing[s] && (b.sessionPricing[s].pax!=='' || b.sessionPricing[s].rate!==''));
+    if(!b.customerName || !b.mobile || !b.hall || !b.eventDate || (b.rate==='' && !hasSessionPricing)){
+      showFormMsg(hasSessionPricing ? 'Please fill all required fields (marked *).' : 'Please fill all required fields (marked *), or set pricing per session below.', true);
+      return;
+    }
+    if(editingId){
+      const existing = bookings.find(x=>x.id===editingId);
+      b.calendarEventId = existing.calendarEventId;
+      b.calendarStatus = existing.calendarStatus;
+      bookings = bookings.map(x=> x.id===editingId ? b : x);
+    } else {
+      bookings.push(b);
+      nextBookingSeq++;
+      await saveNextSeq();
+    }
+    await saveOneBooking(b);
+    showFormMsg(editingId ? 'Booking updated.' : `Booking saved as ${fmtBookingNo(b.bookingNo)}.`, false);
+    editingId = null;
+    $('#form-title').textContent = 'New Event Booking';
+    $('#form-mode-label').textContent = 'Capture';
+    $('#booking-form').reset();
+    $('#booking-id-display').textContent = 'Assigned on save';
+    refreshAmountBox();
+    renderList(); renderChart();
+  });
+
+  function showFormMsg(msg, isErr){
+    const el = $('#form-msg');
+    el.textContent = msg;
+    el.className = 'form-msg ' + (isErr?'err':'ok');
+    setTimeout(()=>{ el.textContent=''; }, 3500);
+  }
+
+  $('#reset-btn').addEventListener('click', ()=>{
+    editingId = null;
+    $('#booking-form').reset();
+    $('#form-title').textContent = 'New Event Booking';
+    $('#form-mode-label').textContent = 'Capture';
+    $('#booking-id-display').textContent = 'Assigned on save';
+    $('#session-clash-msg').textContent = '';
+    refreshAmountBox();
+    updateMenuBoxVisibility();
+    updateSessionPriceVisibility();
+  });
+
+  function loadIntoForm(b){
+    if(b.closed){
+      alert('This booking is fully paid and closed. It cannot be edited.');
+      return;
+    }
+    editingId = b.id;
+    $('#form-title').textContent = 'Edit Booking — ' + b.customerName;
+    $('#form-mode-label').textContent = 'Editing';
+    $('#booking-id-display').textContent = fmtBookingNo(b.bookingNo);
+    $('#f-customerName').value = b.customerName||'';
+    $('#f-companyName').value = b.companyName||'';
+    $('#f-address').value = b.address||'';
+    $('#f-mobile').value = b.mobile||'';
+    $('#f-altMobileName').value = b.altMobileName||'';
+    $('#f-altMobile').value = b.altMobile||'';
+    populateHallSelects();
+    $('#f-hall').value = b.hall||'';
+    $('#f-eventDate').value = b.eventDate||'';
+    writeSessionsToForm(b.sessions);
+    $('#f-paxExpected').value = b.paxExpected||'';
+    $('#f-paxConfirmed').value = b.paxConfirmed||'';
+    const bMenus = b.menus || {};
+    $('#f-menu-Breakfast').value = bMenus['Breakfast'] || '';
+    $('#f-menu-Lunch').value = bMenus['Lunch'] || '';
+    $('#f-menu-Hi-Tea').value = bMenus['Hi-Tea'] || '';
+    $('#f-menu-Dinner').value = bMenus['Dinner'] || (!Object.keys(bMenus).length ? (b.menu||'') : ''); // legacy single-menu fallback into Dinner box
+    const bPricing = b.sessionPricing || {};
+    SESSIONS.forEach(s=>{
+      $('#f-price-pax-'+s).value = (bPricing[s] && bPricing[s].pax) || '';
+      $('#f-price-rate-'+s).value = (bPricing[s] && bPricing[s].rate) || '';
+      updateSessionPriceRowTotal(s);
+    });
+    $('#f-rate').value = b.rate||'';
+    $('#f-advancePaid').value = b.advancePaid||'';
+    refreshAmountBox();
+    updateClashPreview();
+    updateMenuBoxVisibility();
+    updateSessionPriceVisibility();
+    $$('.nav-btn').forEach(b2=>b2.classList.remove('active'));
+    $('.nav-btn[data-view="new"]').classList.add('active');
+    $$('.view').forEach(v=>v.classList.remove('active'));
+    $('#view-new').classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function prefillNew(hall, dateStr, openSessionsToCheck){
+    editingId = null;
+    $('#booking-form').reset();
+    populateHallSelects();
+    $('#f-hall').value = hall;
+    $('#f-eventDate').value = dateStr;
+    if(Array.isArray(openSessionsToCheck) && openSessionsToCheck.length){
+      openSessionsToCheck.forEach(s=>{ $('#f-sess-'+s).checked = true; });
+    }
+    $('#form-title').textContent = 'New Event Booking';
+    $('#form-mode-label').textContent = 'Capture';
+    $('#booking-id-display').textContent = 'Assigned on save';
+    refreshAmountBox();
+    updateClashPreview();
+    updateMenuBoxVisibility();
+    updateSessionPriceVisibility();
+    $$('.nav-btn').forEach(b2=>b2.classList.remove('active'));
+    $('.nav-btn[data-view="new"]').classList.add('active');
+    $$('.view').forEach(v=>v.classList.remove('active'));
+    $('#view-new').classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  /* ---------------- List view ---------------- */
+  function renderList(){
+    const search = $('#filter-search').value.trim().toLowerCase();
+    const hallF = $('#filter-hall').value;
+    const statusF = $('#filter-status').value;
+
+    let rows = bookings.slice().sort((a,b)=> (a.eventDate||'').localeCompare(b.eventDate||''));
+    rows = rows.filter(b=>{
+      const c = calc(b);
+      if(search && !( (b.customerName||'').toLowerCase().includes(search) || (b.companyName||'').toLowerCase().includes(search) || fmtBookingNo(b.bookingNo).toLowerCase().includes(search) )) return false;
+      if(hallF && b.hall!==hallF) return false;
+      if(statusF && c.status!==statusF) return false;
+      return true;
+    });
+
+    const wrap = $('#list-wrap');
+    if(rows.length===0){
+      wrap.innerHTML = `<div class="empty-state"><h3>No bookings yet</h3><p>Bookings you capture will appear here, sorted by event date.</p></div>`;
+      return;
+    }
+    wrap.innerHTML = `<table><thead><tr>
+      <th>Booking #</th><th>Date</th><th>Hall</th><th>Sessions</th><th>Customer</th><th>Pax</th><th>Amount</th><th>Balance</th><th>Status</th><th>Calendar</th><th></th>
+    </tr></thead><tbody>${rows.map(b=>{
+      const c = calc(b);
+      const dateDisp = b.eventDate ? new Date(b.eventDate+'T00:00:00').toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}) : '—';
+      let calBadge = '<span style="color:#8a7c86;font-size:11px;">Not added</span>';
+      if(b.calendarStatus==='opened') calBadge = '<span style="color:var(--teal);font-size:11px;">✓ Sent to calendar</span>';
+      return `<tr>
+        <td class="mono">${fmtBookingNo(b.bookingNo)}</td>
+        <td class="mono">${dateDisp}</td>
+        <td>${escapeHtml(b.hall)}</td>
+        <td style="min-width:180px;">${sessionPillsHtml(b.sessions)}</td>
+        <td><div class="cell-name">${escapeHtml(b.customerName)}</div>${b.companyName?`<div class="cell-sub">${escapeHtml(b.companyName)}</div>`:''}</td>
+        <td class="mono">${c.pax}</td>
+        <td class="mono">${fmtMoney(c.total)}</td>
+        <td class="mono">${fmtMoney(c.balance)}</td>
+        <td><span class="badge ${statusClass(c.status)}">${c.status}</span>${b.closed?' <span class="badge paid" title="Locked — fully paid and closed">🔒 Closed</span>':''}</td>
+        <td>${calBadge}</td>
+        <td><div class="row-actions">
+          <button class="btn btn-ghost btn-sm" data-open="${b.id}">Open</button>
+        </div></td>
+      </tr>`;
+    }).join('')}</tbody></table>`;
+
+    wrap.querySelectorAll('[data-open]').forEach(btn=>{
+      btn.addEventListener('click', ()=> openModal(btn.dataset.open));
+    });
+  }
+  ['filter-search','filter-hall','filter-status'].forEach(id=>{
+    $('#'+id).addEventListener('input', renderList);
+    $('#'+id).addEventListener('change', renderList);
+  });
+  $('#clear-filters').addEventListener('click', ()=>{
+    $('#filter-search').value=''; $('#filter-hall').value=''; $('#filter-status').value='';
+    renderList();
+  });
+
+  /* ---------------- Modal (detail + calendar sync) ---------------- */
+  function openModal(id){
+    const b = bookings.find(x=>x.id===id);
+    if(!b) return;
+    const c = calc(b);
+    const dateDisp = b.eventDate ? new Date(b.eventDate+'T00:00:00').toLocaleDateString('en-IN',{weekday:'long',day:'2-digit',month:'long',year:'numeric'}) : '—';
+    $('#modal-body').innerHTML = `
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow" style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--brass);text-transform:uppercase;letter-spacing:.1em;">${fmtBookingNo(b.bookingNo)} · ${escapeHtml(b.hall)}</div>
+          <h3 style="font-size:20px;margin-top:4px;">${escapeHtml(b.customerName)}</h3>
+          <div style="color:#8a7c86;font-size:13px;margin-top:2px;">${dateDisp}</div>
+        </div>
+        <button class="modal-close" id="modal-close">✕</button>
+      </div>
+
+      <div class="field span2" style="margin-bottom:10px;">
+        <label>Sessions booked</label>
+        <div>${sessionPillsHtml(b.sessions)}</div>
+      </div>
+
+      <div class="form-grid" style="margin-bottom:10px;">
+        <div class="field"><label>Company</label><div>${escapeHtml(b.companyName)||'—'}</div></div>
+        <div class="field"><label>Address</label><div>${escapeHtml(b.address)||'—'}</div></div>
+        <div class="field"><label>Mobile</label><div class="mono">${escapeHtml(b.mobile)||'—'}</div></div>
+        <div class="field"><label>Alternate contact</label><div>${b.altMobileName?escapeHtml(b.altMobileName)+' — ':''}<span class="mono">${escapeHtml(b.altMobile)||'—'}</span></div></div>
+        <div class="field"><label>Pax expected / confirmed</label><div class="mono">${b.paxExpected||'—'} / ${b.paxConfirmed||'—'}</div></div>
+        <div class="field"><label>Rate per pax${c.hasAnySessionPricing?' (overall — see session pricing below)':''}</label><div class="mono">${b.rate ? fmtMoney(b.rate) : '—'}</div></div>
+      </div>
+
+      <div class="field span2" style="margin-bottom:10px;">
+        <label>Menu</label>
+        ${sessionMenusHtml(b)}
+      </div>
+
+      ${b.closed ? `<div class="report-banner ok" style="margin-bottom:10px;">✓ Closed — fully paid on ${b.closedAt ? new Date(b.closedAt+'T00:00:00').toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}) : '—'}. This booking is locked from further edits.</div>` : ''}
+
+      ${c.hasAnySessionPricing ? `<div class="field span2" style="margin-bottom:10px;">
+        <label>Session-wise pricing</label>
+        ${SESSIONS.filter(s=> b.sessions && b.sessions[s]).map(s=>{
+          const sp = (b.sessionPricing && b.sessionPricing[s]) || {};
+          const sPax = Number(sp.pax)||0, sRate = Number(sp.rate)||0;
+          const sTotal = (sPax>0||sRate>0) ? sPax*sRate : c.pax*(Number(b.rate)||0);
+          return `<div class="session-price-row"><span class="spr-label">${escapeHtml(s)}</span><span class="mono">${sPax||c.pax} × ${fmtMoney(sRate||b.rate)}</span><span class="spr-eq">=</span><span class="spr-total mono">${fmtMoney(sTotal)}</span></div>`;
+        }).join('')}
+      </div>` : ''}
+
+      <div class="amount-box" id="modal-amount-box">
+        <div class="item"><div class="k">Pax${c.hasAnySessionPricing?' (overall, informational)':(c.extraPaxTotal?' (base + extra)':' (base)')}</div><div class="v mono">${c.hasAnySessionPricing ? (c.basePax || '—') : (c.basePax + (c.extraPaxTotal? ' + '+c.extraPaxTotal+' = '+c.pax : ''))}</div></div>
+        <div class="item"><div class="k">Total amount</div><div class="v mono">${fmtMoney(c.total)}</div></div>
+        <div class="item"><div class="k">Paid to date</div><div class="v mono">${fmtMoney(c.advance)}</div></div>
+        <div class="item"><div class="k">Balance due</div><div class="v mono">${fmtMoney(c.balance)}</div></div>
+        <div class="item"><div class="k">Status</div><div class="v"><span class="badge ${statusClass(c.status)}">${c.status}</span></div></div>
+      </div>
+
+      ${!b.closed ? `
+      <div class="subhead">Extra plates</div>
+      <div class="mini-form-row">
+        <input type="number" min="1" id="modal-extra-pax-qty" placeholder="Extra plates" style="max-width:130px;">
+        <input type="text" id="modal-extra-pax-note" placeholder="Note (optional)" style="flex:1;">
+        <button class="btn btn-ghost btn-sm" id="modal-add-extra-pax">Add extra plates</button>
+      </div>
+      ${(b.extraPax&&b.extraPax.length) ? `<div class="mini-log">${b.extraPax.map(e=>`<div class="mini-log-row">+${e.qty} plates${e.note?' — '+escapeHtml(e.note):''} <span class="mono" style="color:#8a7c86;">(${e.addedAt})</span></div>`).join('')}</div>` : ''}
+
+      <div class="subhead">Record a payment</div>
+      <div class="mini-form-row">
+        <input type="number" min="0" step="0.01" id="modal-payment-amount" placeholder="Amount (₹)" style="max-width:160px;">
+        <select id="modal-payment-mode" style="max-width:160px;">${PAYMENT_MODES.map(m=>`<option value="${m}">${m}</option>`).join('')}</select>
+        <input type="date" id="modal-payment-date" value="${localDateStr(new Date())}" style="max-width:170px;">
+        <input type="text" id="modal-payment-note" placeholder="Note (optional)" style="flex:1;">
+        <button class="btn btn-primary btn-sm" id="modal-add-payment">Record payment</button>
+      </div>
+      ` : ''}
+      ${(b.payments&&b.payments.length) ? `<div class="subhead">Payment history</div><div class="mini-log">${b.payments.map(p=>`<div class="mini-log-row">${fmtMoney(p.amount)} via <strong>${escapeHtml(p.mode||'—')}</strong> on <span class="mono">${p.date}</span>${p.note?' — '+escapeHtml(p.note):''}</div>`).join('')}</div>` : ''}
+
+      <div class="subhead">Google Calendar</div>
+      <div id="sync-area">
+        ${syncAreaHtml(b, c)}
+      </div>
+
+      <div class="btn-row">
+        ${!b.closed ? `<button class="btn btn-primary btn-sm" id="modal-edit">Edit booking</button>` : `<button class="btn btn-ghost btn-sm" disabled title="Fully paid bookings are locked from edits">Edit booking (locked)</button>`}
+        <button class="btn btn-ghost btn-sm" id="modal-export">Export to Word (A4)</button>
+        ${!b.closed ? `<button class="btn btn-ghost btn-sm" id="modal-delete" style="color:var(--coral);border-color:var(--coral-bg);">Delete booking</button>` : ''}
+      </div>
+    `;
+    $('#modal-backdrop').classList.add('active');
+    $('#modal-close').addEventListener('click', closeModal);
+    if(!b.closed){
+      $('#modal-edit') && $('#modal-edit').addEventListener('click', ()=>{ closeModal(); loadIntoForm(b); });
+    }
+    $('#modal-export').addEventListener('click', ()=> exportBookingToDocx(b));
+    $('#modal-delete') && $('#modal-delete').addEventListener('click', async ()=>{
+      if(confirm('Delete this booking? This cannot be undone.')){
+        await deleteBookingRemote(b.id);
+        // No local splice needed — the live onSnapshot listener will remove it from `bookings`
+        // and re-render automatically once Firestore confirms the delete.
+        closeModal();
+      }
+    });
+    $('#modal-add-extra-pax') && $('#modal-add-extra-pax').addEventListener('click', async ()=>{
+      const qty = Number($('#modal-extra-pax-qty').value);
+      const note = $('#modal-extra-pax-note').value.trim();
+      if(!qty || qty<=0){ alert('Enter a valid number of extra plates.'); return; }
+      await addExtraPax(b.id, qty, note);
+      openModal(b.id); renderList(); renderChart(); renderPaymentReport && renderPaymentReport();
+    });
+    $('#modal-add-payment') && $('#modal-add-payment').addEventListener('click', async ()=>{
+      const amount = Number($('#modal-payment-amount').value);
+      const dateStr = $('#modal-payment-date').value;
+      const note = $('#modal-payment-note').value.trim();
+      const mode = $('#modal-payment-mode').value;
+      if(!amount || amount<=0){ alert('Enter a valid payment amount.'); return; }
+      await addPayment(b.id, amount, note, dateStr, mode);
+      openModal(b.id); renderList(); renderChart(); renderPaymentReport && renderPaymentReport();
+    });
+    wireSyncButton(b.id);
+  }
+  function closeModal(){ $('#modal-backdrop').classList.remove('active'); }
+  $('#modal-backdrop').addEventListener('click', (e)=>{ if(e.target.id==='modal-backdrop') closeModal(); });
+
+  function syncAreaHtml(b, c){
+    if(c.status==='Not Paid'){
+      return `<p style="font-size:13px;color:#8a7c86;">This event will show a Google Calendar link once an advance or full payment is recorded.</p>`;
+    }
+    const url = buildGCalUrl(b, c);
+    const label = b.calendarStatus === 'opened' ? 'Open in Google Calendar again' : 'Add to Google Calendar';
+    const note = b.calendarStatus === 'opened'
+      ? `<div class="sync-status done">✓ You've opened this event in Google Calendar before.</div>`
+      : `<p style="font-size:13px;color:#8a7c86;margin-bottom:8px;">Payment (${c.status}) has been recorded — add this event to Google Calendar.</p>`;
+    return `${note}
+      <a class="btn btn-primary btn-sm" data-sync="${b.id}" href="${url}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block;">${label}</a>
+      <div style="font-size:11px;color:#8a7c86;margin-top:8px;">Opens Google Calendar in a new tab with the event pre-filled — click Save there to confirm it.</div>`;
+  }
+
+  function wireSyncButton(id){
+    const btn = document.querySelector('[data-sync="'+id+'"]');
+    if(!btn) return;
+    btn.addEventListener('click', ()=> markOpened(id));
+  }
+
+  /* ---------------- Google Calendar link builder (no login/API needed) ---------------- */
+  function buildGCalUrl(b, c){
+    const startDate = new Date(b.eventDate+'T00:00:00');
+    const endDate = new Date(startDate); endDate.setDate(endDate.getDate()+1); // all-day: end is exclusive
+    const fmt = (d) => d.getFullYear() + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0');
+    const dates = `${fmt(startDate)}/${fmt(endDate)}`;
+
+    const title = `${hotelName} — ${b.hall} — ${b.customerName}${b.companyName ? ' ('+b.companyName+')' : ''} [${c.status}]`;
+    const details = [
+      hotelName ? `Venue: ${hotelName}` : null,
+      `Customer: ${b.customerName}`,
+      b.companyName ? `Company: ${b.companyName}` : null,
+      `Mobile: ${b.mobile}${b.altMobile ? ' | Alternate: '+b.altMobile+(b.altMobileName?' ('+b.altMobileName+')':'') : ''}`,
+      `Pax expected / confirmed: ${b.paxExpected||'—'} / ${b.paxConfirmed||'—'}`,
+      `Rate per pax: ${fmtMoney(b.rate)}`,
+      `Total amount: ${fmtMoney(c.total)}`,
+      `Advance paid: ${fmtMoney(c.advance)}`,
+      `Balance due: ${fmtMoney(c.balance)}`,
+      `Payment status: ${c.status}`,
+      `Menu:`,
+      b.menu||'—'
+    ].filter(Boolean).join('\n');
+
+    const params = new URLSearchParams({
+      action: 'TEMPLATE',
+      text: title,
+      dates: dates,
+      details: details,
+      location: b.hall
+    });
+    return `https://calendar.google.com/calendar/render?${params.toString()}`;
+  }
+
+  async function markOpened(id){
+    const b = bookings.find(x=>x.id===id);
+    if(!b) return;
+    b.calendarStatus = 'opened';
+    bookings = bookings.map(x=> x.id===id ? b : x);
+    await saveOneBooking(b);
+    setTimeout(()=>{ // let the new tab open first, then refresh the modal state
+      const area = $('#sync-area');
+      if(area){ area.innerHTML = syncAreaHtml(b, calc(b)); wireSyncButton(b.id); }
+      renderList();
+    }, 150);
+  }
+
+  /* ---------------- Export booking to Word (.docx, A4) ---------------- */
+  function xmlEsc(s){
+    return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
+  }
+  function docxPara(text, opts){
+    opts = opts||{};
+    const size = opts.size || 21;
+    const bold = opts.bold ? '<w:b/>' : '';
+    const color = opts.color ? `<w:color w:val="${opts.color}"/>` : '';
+    const align = opts.align ? `<w:jc w:val="${opts.align}"/>` : '';
+    const spacing = `<w:spacing w:before="${opts.before!=null?opts.before:0}" w:after="${opts.after!=null?opts.after:120}"/>`;
+    const lines = String(text==null?'':text).split('\n');
+    const runs = lines.map((ln,i)=>
+      (i>0?'<w:br/>':'') + `<w:t xml:space="preserve">${xmlEsc(ln)}</w:t>`
+    ).join('');
+    return `<w:p><w:pPr>${spacing}${align}</w:pPr><w:r><w:rPr>${bold}${color}<w:sz w:val="${size}"/><w:szCs w:val="${size}"/></w:rPr>${runs}</w:r></w:p>`;
+  }
+  function docxHeading(text){
+    return `<w:p><w:pPr><w:pBdr><w:bottom w:val="single" w:sz="6" w:space="4" w:color="B98B3E"/></w:pBdr><w:spacing w:before="200" w:after="160"/></w:pPr><w:r><w:rPr><w:b/><w:color w:val="4A2545"/><w:sz w:val="24"/><w:szCs w:val="24"/></w:rPr><w:t xml:space="preserve">${xmlEsc(text)}</w:t></w:r></w:p>`;
+  }
+  function docxLabelValueRow(label, value){
+    return `<w:p><w:pPr><w:spacing w:before="0" w:after="80"/></w:pPr><w:r><w:rPr><w:b/><w:sz w:val="21"/></w:rPr><w:t xml:space="preserve">${xmlEsc(label)}: </w:t></w:r><w:r><w:rPr><w:sz w:val="21"/></w:rPr><w:t xml:space="preserve">${xmlEsc(value==null||value===''?'—':value)}</w:t></w:r></w:p>`;
+  }
+  // Per-session menu paragraphs for the exported document — a sub-heading per booked session
+  function docxSessionMenus(b){
+    const sessions = b.sessions || {};
+    const menus = b.menus || {};
+    const activeSessions = SESSIONS.filter(s=> sessions[s]);
+    if(activeSessions.length===0){
+      return [docxPara(b.menu || '—', {after:200})];
+    }
+    const paras = [];
+    activeSessions.forEach(s=>{
+      const text = menus[s] || (s==='Dinner' && !Object.keys(menus).length ? (b.menu||'') : '');
+      paras.push(docxPara(s, {bold:true, size:19, color:'B98B3E', after:40}));
+      paras.push(docxPara(text || '—', {after:160}));
+    });
+    return paras;
+  }
+  // Session-wise pricing rows for the exported document — only rendered when session pricing is in use
+  function docxSessionPricing(b, c){
+    if(!c.hasAnySessionPricing) return [];
+    const activeSessions = SESSIONS.filter(s=> b.sessions && b.sessions[s]);
+    const paras = [docxHeading('Session-wise Pricing')];
+    activeSessions.forEach(s=>{
+      const sp = (b.sessionPricing && b.sessionPricing[s]) || {};
+      const sPax = Number(sp.pax)||0, sRate = Number(sp.rate)||0;
+      const sTotal = (sPax>0||sRate>0) ? sPax*sRate : c.pax*(Number(b.rate)||0);
+      paras.push(docxLabelValueRow(s, `${sPax||c.pax} pax × ${fmtMoney(sRate||b.rate)} = ${fmtMoney(sTotal)}`));
+    });
+    return paras;
+  }
+  // A boxed red "PAID" stamp — bordered paragraph, bold red text, centered.
+  function docxPaidSeal(){
+    return `<w:p><w:pPr><w:pBdr>
+      <w:top w:val="double" w:sz="18" w:space="8" w:color="C00000"/>
+      <w:left w:val="double" w:sz="18" w:space="8" w:color="C00000"/>
+      <w:bottom w:val="double" w:sz="18" w:space="8" w:color="C00000"/>
+      <w:right w:val="double" w:sz="18" w:space="8" w:color="C00000"/>
+    </w:pBdr><w:spacing w:before="320" w:after="80"/><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:b/><w:color w:val="C00000"/><w:sz w:val="44"/><w:szCs w:val="44"/></w:rPr><w:t xml:space="preserve">PAID</w:t></w:r></w:p>`;
+  }
+
+  async function exportBookingToDocx(b){
+    const btn = $('#modal-export');
+    const origText = btn ? btn.textContent : '';
+    if(btn){ btn.textContent = 'Preparing…'; btn.disabled = true; }
+    try{
+      const c = calc(b);
+      const dateDisp = b.eventDate ? new Date(b.eventDate+'T00:00:00').toLocaleDateString('en-IN',{weekday:'long',day:'2-digit',month:'long',year:'numeric'}) : '—';
+
+      const bodyParas = [
+        docxPara(hotelName || 'Banquet Booking', {bold:true, size:32, align:'center', color:'4A2545', after:40}),
+        docxPara('Banquet Event Confirmation', {align:'center', size:20, color:'6b3d68', after:280}),
+
+        docxHeading('Event Details'),
+        docxLabelValueRow('Booking Number', fmtBookingNo(b.bookingNo)),
+        docxLabelValueRow('Banquet Hall', b.hall),
+        docxLabelValueRow('Event Date', dateDisp),
+        docxLabelValueRow('Sessions Booked', sessionsLabel(b.sessions)),
+        docxLabelValueRow('Pax Expected', b.paxExpected),
+        docxLabelValueRow('Pax Confirmed', b.paxConfirmed),
+
+        docxHeading('Customer Details'),
+        docxLabelValueRow('Customer Name', b.customerName),
+        docxLabelValueRow('Company Name', b.companyName),
+        docxLabelValueRow('Address', b.address),
+        docxLabelValueRow('Mobile Number', b.mobile),
+        docxLabelValueRow('Alternate Contact', b.altMobileName ? `${b.altMobileName} — ${b.altMobile||'—'}` : (b.altMobile||'—')),
+
+        docxHeading('Menu'),
+        ...docxSessionMenus(b),
+
+        ...docxSessionPricing(b, c),
+
+        docxHeading('Billing Summary'),
+        ...(c.hasAnySessionPricing ? [] : [docxLabelValueRow('Rate per Pax', fmtMoney(b.rate))]),
+        docxLabelValueRow('Total Amount', fmtMoney(c.total)),
+        docxLabelValueRow('Advance Paid', fmtMoney(c.advance)),
+        ...(c.balance > 0 ? [docxLabelValueRow('Balance Due', fmtMoney(c.balance))] : []),
+        docxLabelValueRow('Payment Status', c.status),
+
+        docxPara(`Generated ${new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})}`, {align:'right', size:16, color:'8a7c86', before:400})
+      ];
+
+      if(c.balance > 0){
+        bodyParas.push(docxPara(
+          `PAYMENT DUE: ${fmtMoney(c.balance)} must be paid in full before the event date (${dateDisp}).`,
+          {bold:true, size:22, align:'center', color:'C00000', before:300, after:0}
+        ));
+      } else {
+        bodyParas.push(docxPaidSeal());
+        bodyParas.push(docxPara(
+          'Thank You, Visit Again',
+          {bold:true, size:26, align:'center', color:'1F4E9C', before:280, after:0}
+        ));
+      }
+
+      const bodyXml = bodyParas.join('');
+
+      const documentXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+<w:body>
+${bodyXml}
+<w:sectPr>
+  <w:pgSz w:w="11906" w:h="16838"/>
+  <w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="708" w:footer="708" w:gutter="0"/>
+</w:sectPr>
+</w:body>
+</w:document>`;
+
+      const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+<Default Extension="xml" ContentType="application/xml"/>
+<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+</Types>`;
+
+      const rootRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+</Relationships>`;
+
+      const docRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+</Relationships>`;
+
+      if(typeof JSZip === 'undefined'){
+        alert('Export requires an internet connection to load the Word export library. Please check your connection and try again.');
+        return;
+      }
+      const zip = new JSZip();
+      zip.file('[Content_Types].xml', contentTypesXml);
+      zip.folder('_rels').file('.rels', rootRelsXml);
+      const wordFolder = zip.folder('word');
+      wordFolder.file('document.xml', documentXml);
+      wordFolder.folder('_rels').file('document.xml.rels', docRelsXml);
+
+      const blob = await zip.generateAsync({type:'blob', mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+      const url = URL.createObjectURL(blob);
+      const safeDate = b.eventDate || 'date';
+      const safeBookingNo = fmtBookingNo(b.bookingNo);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${safeDate}_${safeBookingNo}.docx`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(()=> URL.revokeObjectURL(url), 5000);
+    }catch(e){
+      console.error('DOCX export failed', e);
+      alert('Could not generate the Word document. Please try again.');
+    }finally{
+      if(btn){ btn.textContent = origText; btn.disabled = false; }
+    }
+  }
+
+  /* ---------------- Hall chart (grid) view ---------------- */
+  function renderChart(){
+    const y = chartMonth.getFullYear(), m = chartMonth.getMonth();
+    const daysInMonth = new Date(y, m+1, 0).getDate();
+    $('#chart-month-label').textContent = chartMonth.toLocaleDateString('en-IN',{month:'long',year:'numeric'});
+
+    const grid = $('#chart-grid');
+    grid.style.display = 'grid';
+    grid.style.gridTemplateColumns = `170px repeat(${daysInMonth}, minmax(64px,1fr))`;
+
+    let html = `<div class="chart-hallname" style="position:sticky;top:0;left:0;z-index:3;">Hall / Day</div>`;
+    for(let d=1; d<=daysInMonth; d++){
+      const dow = new Date(y,m,d).getDay();
+      html += `<div class="chart-daylabel ${dow===0||dow===6?'weekend':''}">${d}<br>${['S','M','T','W','T','F','S'][dow]}</div>`;
+    }
+
+    halls.forEach(hall=>{
+      html += `<div class="chart-hallname">${escapeHtml(hall)}</div>`;
+      for(let d=1; d<=daysInMonth; d++){
+        const dateStr = `${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+        const dayBookings = bookings.filter(b=> b.hall===hall && b.eventDate===dateStr);
+        if(dayBookings.length){
+          const filled = {};
+          SESSIONS.forEach(s=>{ filled[s] = dayBookings.some(b=> b.sessions && b.sessions[s]); });
+          const openSessions = SESSIONS.filter(s=> !filled[s]);
+          const anyUnpaidSoon = dayBookings.some(b=> calc(b).status!=='Fully Paid');
+          const firstOpen = dayBookings[0];
+          const openSessionsAttr = openSessions.join(',');
+          html += `<div class="chart-cell booked" title="${escapeHtml(dayBookings.map(b=>`${fmtBookingNo(b.bookingNo)}: ${b.customerName} (${sessionsLabel(b.sessions)})`).join(' | '))}${openSessions.length? ' — open: '+openSessions.join(', ') : ''}">
+            <div class="chart-card ${anyUnpaidSoon?'advance':'paid'}" data-open="${firstOpen.id}">
+              <div class="nm">${dayBookings.length>1? dayBookings.length+' bookings' : escapeHtml(firstOpen.customerName)}</div>
+              <div class="px">${filled['Breakfast']?'B':'·'}${filled['Lunch']?'L':'·'}${filled['Hi-Tea']?'H':'·'}${filled['Dinner']?'D':'·'}${openSessions.length? ' · '+openSessions.length+' open':''}</div>
+            </div>
+            ${openSessions.length ? `<button class="chart-book-open-btn" data-new-hall="${escapeHtml(hall)}" data-new-date="${dateStr}" data-new-sessions="${openSessionsAttr}" title="Book the remaining open session(s)">+ Book open</button>` : ''}
+          </div>`;
+        } else {
+          html += `<div class="chart-cell" data-new-hall="${escapeHtml(hall)}" data-new-date="${dateStr}"></div>`;
+        }
+      }
+    });
+    grid.innerHTML = html;
+
+    grid.querySelectorAll('[data-open]').forEach(cell=>{
+      cell.addEventListener('click', ()=> openModal(cell.dataset.open));
+    });
+    grid.querySelectorAll('.chart-book-open-btn').forEach(btn=>{
+      btn.addEventListener('click', (e)=>{
+        e.stopPropagation();
+        const sessions = btn.dataset.newSessions ? btn.dataset.newSessions.split(',') : [];
+        prefillNew(btn.dataset.newHall, btn.dataset.newDate, sessions);
+      });
+    });
+    grid.querySelectorAll('[data-new-hall]:not(.chart-book-open-btn)').forEach(cell=>{
+      cell.addEventListener('click', ()=> prefillNew(cell.dataset.newHall, cell.dataset.newDate));
+    });
+  }
+  $('#chart-prev').addEventListener('click', ()=>{ chartMonth.setMonth(chartMonth.getMonth()-1); renderChart(); });
+  $('#chart-next').addEventListener('click', ()=>{ chartMonth.setMonth(chartMonth.getMonth()+1); renderChart(); });
+  $('#chart-jump-this-month').addEventListener('click', ()=>{ chartMonth = new Date(); chartMonth.setDate(1); renderChart(); });
+  $('#chart-jump-next-month').addEventListener('click', ()=>{ chartMonth = new Date(); chartMonth.setDate(1); chartMonth.setMonth(chartMonth.getMonth()+1); renderChart(); });
+  $('#chart-jump-next-year').addEventListener('click', ()=>{ chartMonth = new Date(); chartMonth.setDate(1); chartMonth.setFullYear(chartMonth.getFullYear()+1); renderChart(); });
+
+  /* ---------------- Hotel name ---------------- */
+  function renderBrand(){
+    $('#brand-title').textContent = hotelName || 'Your Hotel Name';
+    const inp = $('#hotel-name-input');
+    if(inp && document.activeElement !== inp) inp.value = hotelName === 'Your Hotel Name' ? '' : hotelName;
+  }
+  $('#hotel-name-input').addEventListener('change', async ()=>{
+    const val = $('#hotel-name-input').value.trim();
+    hotelName = val || 'Your Hotel Name';
+    await saveHotelName();
+    renderBrand();
+  });
+
+  /* ---------------- Manage halls view ---------------- */
+  function renderHallsManager(){
+    const list = $('#hall-list');
+    if(halls.length===0){
+      list.innerHTML = `<div class="empty-state"><h3>No halls yet</h3><p>Add your first banquet hall below.</p></div>`;
+      return;
+    }
+    list.innerHTML = halls.map((h,i)=>`
+      <div class="hall-row">
+        <input type="text" value="${escapeHtml(h)}" data-hall-idx="${i}">
+        <button class="btn btn-ghost btn-sm" data-remove-idx="${i}" style="color:var(--coral);">Remove</button>
+      </div>
+    `).join('');
+    list.querySelectorAll('[data-hall-idx]').forEach(inp=>{
+      inp.addEventListener('change', async ()=>{
+        const idx = Number(inp.dataset.hallIdx);
+        const oldName = halls[idx];
+        const newName = inp.value.trim();
+        if(!newName){ inp.value = oldName; return; }
+        halls[idx] = newName;
+        bookings.forEach(b=>{ if(b.hall===oldName) b.hall = newName; });
+        await saveHalls(); await saveBookings();
+        populateHallSelects(); renderList(); renderChart();
+      });
+    });
+    list.querySelectorAll('[data-remove-idx]').forEach(btn=>{
+      btn.addEventListener('click', async ()=>{
+        const idx = Number(btn.dataset.removeIdx);
+        const name = halls[idx];
+        const inUse = bookings.some(b=>b.hall===name);
+        if(inUse && !confirm(`"${name}" has bookings against it. Remove it from the hall list anyway? Existing bookings will keep the hall name.`)) return;
+        halls = halls.filter((_,i)=>i!==idx);
+        await saveHalls();
+        populateHallSelects(); renderHallsManager(); renderChart();
+      });
+    });
+  }
+  $('#add-hall-btn').addEventListener('click', async ()=>{
+    const inp = $('#new-hall-name');
+    const name = inp.value.trim();
+    if(!name) return;
+    if(halls.includes(name)){ inp.value=''; return; }
+    halls.push(name);
+    await saveHalls();
+    inp.value = '';
+    populateHallSelects(); renderHallsManager(); renderChart();
+  });
+
+  /* ---------------- Daily Report: date-wise, hall-wise, session-wise ---------------- */
+  function renderReport(){
+    const input = $('#report-date-input');
+    if(!input.value) input.value = localDateStr(new Date());
+    const dateStr = input.value;
+    const dateDisp = dateStr ? new Date(dateStr+'T00:00:00').toLocaleDateString('en-IN',{weekday:'long',day:'2-digit',month:'long',year:'numeric'}) : '—';
+    const dayBookings = bookings.filter(b=> b.eventDate===dateStr);
+
+    let emptyCount = 0;
+    let dueSoonRows = [];
+
+    const hallBlocks = halls.map(hall=>{
+      const hb = dayBookings.filter(b=> b.hall===hall);
+      const sessionRows = SESSIONS.map(sess=>{
+        const match = hb.find(b=> b.sessions && b.sessions[sess]);
+        if(match){
+          const c = calc(match);
+          if(c.status!=='Fully Paid'){
+            dueSoonRows.push({booking:match, session:sess});
+          }
+          return `<div class="report-session-row filled">
+            <div class="rs-sess">${sess}</div>
+            <div class="rs-detail"><strong>${fmtBookingNo(match.bookingNo)}</strong> — ${escapeHtml(match.customerName)} (${c.pax} pax) <span class="badge ${statusClass(c.status)}" style="margin-left:6px;">${c.status}</span></div>
+          </div>`;
+        } else {
+          emptyCount++;
+          return `<div class="report-session-row empty">
+            <div class="rs-sess">${sess}</div>
+            <div class="rs-detail">Empty — available to sell</div>
+          </div>`;
+        }
+      }).join('');
+      const hallHasAnyEmpty = SESSIONS.some(sess=> !hb.find(b=> b.sessions && b.sessions[sess]));
+      return `<div class="card report-hall-card ${hallHasAnyEmpty?'has-empty':''}" style="margin-bottom:16px;">
+        <div class="subhead" style="margin-top:0;display:flex;justify-content:space-between;align-items:center;">
+          <span>${escapeHtml(hall)}</span>
+          ${hallHasAnyEmpty ? '<span class="report-alert-pill">⚠ Has empty session</span>' : '<span class="report-ok-pill">Fully booked</span>'}
+        </div>
+        ${sessionRows}
+      </div>`;
+    }).join('');
+
+    const alertBanner = emptyCount>0
+      ? `<div class="report-banner">⚠ ${emptyCount} empty hall-session${emptyCount>1?'s':''} on ${dateDisp} — follow up to fill these as soon as possible.</div>`
+      : `<div class="report-banner ok">✓ Every hall and session is booked for ${dateDisp}.</div>`;
+
+    const paymentSection = dueSoonRows.length
+      ? `<div class="card" style="margin-top:4px;border-color:var(--coral-bg);">
+          <div class="subhead" style="margin-top:0;color:var(--coral);">Payment pending before this event</div>
+          ${dueSoonRows.map(r=>{
+            const c = calc(r.booking);
+            return `<div class="report-session-row" style="border-left:3px solid var(--coral);">
+              <div class="rs-sess">${fmtBookingNo(r.booking.bookingNo)}</div>
+              <div class="rs-detail">${escapeHtml(r.booking.customerName)} — ${r.session} — balance <strong>${fmtMoney(c.balance)}</strong> (${c.status})</div>
+            </div>`;
+          }).join('')}
+        </div>`
+      : '';
+
+    $('#report-body').innerHTML = `
+      <h3 style="margin:18px 0 10px;font-family:'Fraunces',serif;">${dateDisp}</h3>
+      ${alertBanner}
+      ${hallBlocks}
+      ${paymentSection}
+      <div class="hint" style="margin-top:18px;">This report is generated on demand when you open this tab or pick a date. As a browser-based page, it can't fire itself automatically at 11:00 AM daily — open this tab each morning, or check it as part of a daily routine, to review the day ahead.</div>
+    `;
+  }
+  $('#report-date-input') && $('#report-date-input').addEventListener('change', renderReport);
+  $('#report-today-btn') && $('#report-today-btn').addEventListener('click', ()=>{
+    $('#report-date-input').value = localDateStr(new Date());
+    renderReport();
+  });
+  $('#report-tomorrow-btn') && $('#report-tomorrow-btn').addEventListener('click', ()=>{
+    const t = new Date(); t.setDate(t.getDate()+1);
+    $('#report-date-input').value = localDateStr(t);
+    renderReport();
+  });
+
+  /* ---------------- Init ---------------- */
+  /* ---------------- Payment Report: alert for paid / not paid ---------------- */
+  function renderPaymentReport(){
+    const filterSel = $('#payment-filter-select');
+    const sortSel = $('#payment-sort-select');
+    const filter = filterSel.value || 'unpaid';
+    const sortBy = sortSel.value || 'eventDate';
+
+    let rows = bookings.map(b=> ({ b, c: calc(b) }));
+
+    if(filter==='unpaid') rows = rows.filter(r=> r.c.status!=='Fully Paid');
+    else if(filter==='not-paid') rows = rows.filter(r=> r.c.status==='Not Paid');
+    else if(filter==='advance') rows = rows.filter(r=> r.c.status==='Advance Paid');
+    else if(filter==='fully') rows = rows.filter(r=> r.c.status==='Fully Paid');
+
+    if(sortBy==='balance') rows.sort((x,y)=> y.c.balance - x.c.balance);
+    else rows.sort((x,y)=> (x.b.eventDate||'').localeCompare(y.b.eventDate||''));
+
+    const notPaidCount = bookings.filter(b=> calc(b).status==='Not Paid').length;
+    const advanceCount = bookings.filter(b=> calc(b).status==='Advance Paid').length;
+    const fullyCount = bookings.filter(b=> calc(b).status==='Fully Paid').length;
+    const totalOutstanding = bookings.reduce((sum,b)=> sum + Math.max(0, calc(b).balance), 0);
+
+    const summaryHtml = `
+      <div class="payment-summary-grid">
+        <div class="payment-summary-card alert-not-paid">
+          <div class="psc-num">${notPaidCount}</div>
+          <div class="psc-label">Not Paid</div>
+        </div>
+        <div class="payment-summary-card alert-advance">
+          <div class="psc-num">${advanceCount}</div>
+          <div class="psc-label">Advance Paid</div>
+        </div>
+        <div class="payment-summary-card alert-fully">
+          <div class="psc-num">${fullyCount}</div>
+          <div class="psc-label">Fully Paid</div>
+        </div>
+        <div class="payment-summary-card alert-total">
+          <div class="psc-num">${fmtMoney(totalOutstanding)}</div>
+          <div class="psc-label">Total Outstanding</div>
+        </div>
+      </div>
+    `;
+
+    const banner = (notPaidCount + advanceCount) > 0
+      ? `<div class="report-banner">⚠ ${notPaidCount + advanceCount} booking${(notPaidCount+advanceCount)>1?'s':''} not fully paid — ${notPaidCount} with zero payment received. Follow up before the event date.</div>`
+      : `<div class="report-banner ok">✓ Every booking is fully paid.</div>`;
+
+    let listHtml;
+    if(rows.length===0){
+      listHtml = `<div class="empty-state"><h3>Nothing to show</h3><p>No bookings match this filter.</p></div>`;
+    } else {
+      listHtml = `<table><thead><tr>
+        <th>Booking #</th><th>Event Date</th><th>Hall</th><th>Customer</th><th>Total</th><th>Advance</th><th>Balance</th><th>Status</th><th></th>
+      </tr></thead><tbody>${rows.map(({b,c})=>{
+        const dateDisp = b.eventDate ? new Date(b.eventDate+'T00:00:00').toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}) : '—';
+        const alertIcon = c.status==='Not Paid' ? '⚠ ' : (c.status==='Advance Paid' ? '● ' : '');
+        return `<tr>
+          <td class="mono">${fmtBookingNo(b.bookingNo)}</td>
+          <td class="mono">${dateDisp}</td>
+          <td>${escapeHtml(b.hall)}</td>
+          <td><div class="cell-name">${escapeHtml(b.customerName)}</div>${b.companyName?`<div class="cell-sub">${escapeHtml(b.companyName)}</div>`:''}</td>
+          <td class="mono">${fmtMoney(c.total)}</td>
+          <td class="mono">${fmtMoney(c.advance)}</td>
+          <td class="mono">${fmtMoney(c.balance)}</td>
+          <td><span class="badge ${statusClass(c.status)}">${alertIcon}${c.status}</span></td>
+          <td><button class="btn btn-ghost btn-sm" data-open="${b.id}">Open</button></td>
+        </tr>`;
+      }).join('')}</tbody></table>`;
+    }
+
+    $('#payment-report-body').innerHTML = `${summaryHtml}${banner}${listHtml}`;
+    $('#payment-report-body').querySelectorAll('[data-open]').forEach(btn=>{
+      btn.addEventListener('click', ()=> openModal(btn.dataset.open));
+    });
+  }
+  $('#payment-filter-select') && $('#payment-filter-select').addEventListener('change', renderPaymentReport);
+  $('#payment-sort-select') && $('#payment-sort-select').addEventListener('change', renderPaymentReport);
+
+  /* ---------------- Payment Done Report: date-wise, bookings closed after full payment ---------------- */
+  function renderPaidDoneReport(){
+    const closedBookings = bookings.filter(b=> b.closed && b.closedAt);
+    if(closedBookings.length===0){
+      $('#paid-done-body').innerHTML = `<div class="empty-state"><h3>No bookings closed yet</h3><p>Once a booking's balance reaches zero it's marked closed and will appear here, grouped by the date it was paid off.</p></div>`;
+      return;
+    }
+    const byDate = {};
+    closedBookings.forEach(b=>{
+      (byDate[b.closedAt] = byDate[b.closedAt] || []).push(b);
+    });
+    const dates = Object.keys(byDate).sort((a,b2)=> b2.localeCompare(a));
+
+    const totalPaidOff = closedBookings.reduce((sum,b)=> sum + calc(b).total, 0);
+    const summary = `<div class="report-banner ok" style="margin-bottom:18px;">✓ ${closedBookings.length} booking${closedBookings.length>1?'s':''} fully paid and closed, totalling ${fmtMoney(totalPaidOff)}.</div>`;
+
+    const blocks = dates.map(dateStr=>{
+      const dateDisp = new Date(dateStr+'T00:00:00').toLocaleDateString('en-IN',{weekday:'long',day:'2-digit',month:'long',year:'numeric'});
+      const rows = byDate[dateStr].map(b=>{
+        const c = calc(b);
+        const eventDateDisp = b.eventDate ? new Date(b.eventDate+'T00:00:00').toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}) : '—';
+        return `<div class="report-session-row filled">
+          <div class="rs-sess mono">${fmtBookingNo(b.bookingNo)}</div>
+          <div class="rs-detail">${escapeHtml(b.customerName)} — ${escapeHtml(b.hall)} — event ${eventDateDisp} — <strong>${fmtMoney(c.total)}</strong> paid in full <button class="btn btn-ghost btn-sm" data-open="${b.id}" style="margin-left:8px;">Open</button></div>
+        </div>`;
+      }).join('');
+      return `<div class="card" style="margin-bottom:16px;">
+        <div class="subhead" style="margin-top:0;">${dateDisp}</div>
+        ${rows}
+      </div>`;
+    }).join('');
+
+    $('#paid-done-body').innerHTML = summary + blocks;
+    $('#paid-done-body').querySelectorAll('[data-open]').forEach(btn=>{
+      btn.addEventListener('click', ()=> openModal(btn.dataset.open));
+    });
+  }
+
+  function renderAll(){
+    renderBrand();
+    populateHallSelects();
+    refreshAmountBox();
+    updateMenuBoxVisibility();
+    updateSessionPriceVisibility();
+    renderList();
+    renderChart();
+    renderHallsManager();
+  }
+
+  loadState();
+})();
+</script>
+
+</div><!-- /.banquet-ledger-app -->
+</body>
+</html>
